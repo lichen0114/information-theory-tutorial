@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "WebFetch(domain:colah.github.io)",
+      "WebFetch(domain:blog.ncase.me)",
+      "Bash(npm install:*)",
+      "Bash(npx tailwindcss init -p)",
+      "Bash(npm run build:*)",
+      "Bash(pkill:*)",
+      "Bash(tree:*)",
+      "Bash(timeout 5 npm run dev:*)"
+    ]
+  }
+}
