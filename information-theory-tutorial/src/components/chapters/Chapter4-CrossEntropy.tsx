@@ -73,9 +73,9 @@ export function Chapter4CrossEntropy() {
           bits we waste by using Q instead of P:
         </Paragraph>
 
-        <div className="p-4 bg-surface rounded-xl text-center my-4">
+        <div className="p-4 panel text-center my-4">
           <code className="text-lg">D_KL(P||Q) = H(P,Q) - H(P)</code>
-          <p className="text-sm text-muted mt-2">
+          <p className="text-sm text-ink-muted mt-2">
             Extra bits = Cross-entropy - True entropy
           </p>
         </div>
@@ -112,12 +112,12 @@ export function Chapter4CrossEntropy() {
 
         <div className="grid md:grid-cols-2 gap-4 mb-6">
           <motion.div
-            className="p-4 bg-red-50 rounded-xl border border-red-200"
+            className="p-4 panel border-l-4 border-highlight"
             initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
           >
-            <h4 className="font-semibold text-red-700 mb-2">⚠️ Not Symmetric</h4>
+            <h4 className="font-semibold text-highlight mb-2">Not Symmetric</h4>
             <p className="text-sm text-secondary">
               D_KL(P||Q) ≠ D_KL(Q||P) in general! The "direction" matters.
               Using Q when truth is P is different from using P when truth is Q.
@@ -125,13 +125,13 @@ export function Chapter4CrossEntropy() {
           </motion.div>
 
           <motion.div
-            className="p-4 bg-green-50 rounded-xl border border-green-200"
+            className="p-4 panel border-l-4 border-accent"
             initial={{ opacity: 0, x: 20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
           >
-            <h4 className="font-semibold text-green-700 mb-2">✓ Always Non-Negative</h4>
+            <h4 className="font-semibold text-accent mb-2">Always Non-Negative</h4>
             <p className="text-sm text-secondary">
               D_KL(P||Q) ≥ 0 always. You can only do as well as the optimal code,
               never better. This is known as Gibbs' inequality.
@@ -139,13 +139,13 @@ export function Chapter4CrossEntropy() {
           </motion.div>
 
           <motion.div
-            className="p-4 bg-blue-50 rounded-xl border border-blue-200"
+            className="p-4 panel border-l-4 border-primary"
             initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.2 }}
           >
-            <h4 className="font-semibold text-blue-700 mb-2">📊 Not a True Distance</h4>
+            <h4 className="font-semibold text-primary mb-2">Not a True Distance</h4>
             <p className="text-sm text-secondary">
               Because it's not symmetric and doesn't satisfy the triangle inequality,
               KL divergence isn't technically a "distance" — it's a divergence.
@@ -153,13 +153,13 @@ export function Chapter4CrossEntropy() {
           </motion.div>
 
           <motion.div
-            className="p-4 bg-amber-50 rounded-xl border border-amber-200"
+            className="p-4 panel border-l-4 border-highlight"
             initial={{ opacity: 0, x: 20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.3 }}
           >
-            <h4 className="font-semibold text-amber-700 mb-2">💥 Can Be Infinite</h4>
+            <h4 className="font-semibold text-highlight mb-2">Can Be Infinite</h4>
             <p className="text-sm text-secondary">
               If Q assigns 0 probability to something that P says can happen,
               D_KL(P||Q) = ∞. Your model completely fails!
@@ -198,7 +198,7 @@ export function Chapter4CrossEntropy() {
 
         <div className="grid md:grid-cols-2 gap-4">
           <motion.div
-            className="p-4 bg-surface rounded-xl"
+            className="p-4 panel"
             initial={{ opacity: 0, scale: 0.95 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
@@ -211,7 +211,7 @@ export function Chapter4CrossEntropy() {
           </motion.div>
 
           <motion.div
-            className="p-4 bg-surface rounded-xl"
+            className="p-4 panel"
             initial={{ opacity: 0, scale: 0.95 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
@@ -225,7 +225,7 @@ export function Chapter4CrossEntropy() {
           </motion.div>
 
           <motion.div
-            className="p-4 bg-surface rounded-xl"
+            className="p-4 panel"
             initial={{ opacity: 0, scale: 0.95 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
@@ -239,7 +239,7 @@ export function Chapter4CrossEntropy() {
           </motion.div>
 
           <motion.div
-            className="p-4 bg-surface rounded-xl"
+            className="p-4 panel"
             initial={{ opacity: 0, scale: 0.95 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
@@ -255,7 +255,7 @@ export function Chapter4CrossEntropy() {
       </Section>
 
       <motion.div
-        className="mt-12 p-6 bg-gradient-to-r from-primary/5 to-accent/5 rounded-xl text-center"
+        className="mt-12 p-6 panel text-center"
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}

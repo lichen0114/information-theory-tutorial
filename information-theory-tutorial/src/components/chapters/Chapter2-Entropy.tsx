@@ -105,7 +105,7 @@ export function Chapter2Entropy() {
 
         <div className="grid md:grid-cols-2 gap-4 mb-6">
           <motion.div
-            className="p-4 bg-surface rounded-xl"
+            className="p-4 panel"
             initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
@@ -118,7 +118,7 @@ export function Chapter2Entropy() {
           </motion.div>
 
           <motion.div
-            className="p-4 bg-surface rounded-xl"
+            className="p-4 panel"
             initial={{ opacity: 0, x: 20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
@@ -132,7 +132,7 @@ export function Chapter2Entropy() {
           </motion.div>
 
           <motion.div
-            className="p-4 bg-surface rounded-xl"
+            className="p-4 panel"
             initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
@@ -146,7 +146,7 @@ export function Chapter2Entropy() {
           </motion.div>
 
           <motion.div
-            className="p-4 bg-surface rounded-xl"
+            className="p-4 panel"
             initial={{ opacity: 0, x: 20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
@@ -174,7 +174,7 @@ export function Chapter2Entropy() {
               Each term p(x) × (-log₂ p(x)) represents the probability of outcome x
               times its surprise. We sum over all possible outcomes.
             </Paragraph>
-            <div className="p-3 bg-slate-50 rounded-lg">
+            <div className="p-3 bg-paper border border-border rounded-lg">
               <div className="font-mono text-sm space-y-1">
                 <div>Fair coin: H = -0.5×log₂(0.5) - 0.5×log₂(0.5) = <strong>1 bit</strong></div>
                 <div>Biased coin (90%): H = -0.9×log₂(0.9) - 0.1×log₂(0.1) = <strong>0.47 bits</strong></div>
@@ -211,7 +211,7 @@ export function Chapter2Entropy() {
       </Section>
 
       <motion.div
-        className="mt-12 p-6 bg-gradient-to-r from-primary/5 to-accent/5 rounded-xl text-center"
+        className="mt-12 p-6 panel text-center"
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}

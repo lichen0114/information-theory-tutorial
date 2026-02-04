@@ -45,14 +45,14 @@ export function MessageEncoder() {
     <div className="w-full max-w-xl space-y-6">
       {/* Input */}
       <div>
-        <label className="block text-sm font-medium text-text mb-2">
+        <label className="block text-sm font-medium text-ink mb-2">
           Type a message (letters only)
         </label>
         <input
           type="text"
           value={message}
           onChange={(e) => setMessage(e.target.value.toUpperCase())}
-          className="w-full px-4 py-3 text-lg font-mono border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50"
+          className="w-full px-4 py-3 text-lg font-mono border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/30 bg-surface"
           placeholder="HELLO"
           maxLength={20}
         />
@@ -70,7 +70,7 @@ export function MessageEncoder() {
               return (
                 <motion.div
                   key={`${char}-${i}`}
-                  className="flex flex-col items-center p-2 bg-surface rounded-lg"
+                  className="flex flex-col items-center p-2 bg-surface border border-border rounded-lg"
                   initial={{ opacity: 0, scale: 0.8 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.8 }}
@@ -79,7 +79,7 @@ export function MessageEncoder() {
                   <span className="w-8 h-8 flex items-center justify-center bg-primary text-white rounded font-bold">
                     {char}
                   </span>
-                  <span className="mt-1 text-xs font-mono text-muted">
+                  <span className="mt-1 text-xs font-mono text-ink-muted">
                     {code?.code || '?'}
                   </span>
                 </motion.div>
@@ -89,38 +89,38 @@ export function MessageEncoder() {
       </div>
 
       {/* Encoded output */}
-      <div className="p-4 bg-slate-900 rounded-lg">
-        <div className="text-xs text-slate-400 mb-2">Encoded message</div>
+      <div className="p-4 bg-ink rounded-lg">
+        <div className="text-xs text-paper/70 mb-2">Encoded message</div>
         {encoded.encoded ? (
           <BitStream bits={encoded.encoded} animateIn />
         ) : (
-          <span className="text-slate-500">Type something above...</span>
+          <span className="text-paper/60">Type something above...</span>
         )}
       </div>
 
       {/* Statistics */}
       <div className="grid grid-cols-3 gap-4">
-        <div className="p-4 bg-surface rounded-lg text-center">
+        <div className="p-4 bg-surface border border-border rounded-lg text-center">
           <div className="text-2xl font-mono font-bold text-primary">
             {encoded.bits}
           </div>
-          <div className="text-xs text-muted">Huffman bits</div>
+          <div className="text-xs text-ink-muted">Huffman bits</div>
         </div>
-        <div className="p-4 bg-surface rounded-lg text-center">
+        <div className="p-4 bg-surface border border-border rounded-lg text-center">
           <div className="text-2xl font-mono font-bold text-secondary">
             {fixedLength}
           </div>
-          <div className="text-xs text-muted">Fixed-length bits</div>
+          <div className="text-xs text-ink-muted">Fixed-length bits</div>
         </div>
-        <div className="p-4 bg-surface rounded-lg text-center">
+        <div className="p-4 bg-surface border border-border rounded-lg text-center">
           <div className="text-2xl font-mono font-bold text-accent">
             {savings.toFixed(0)}%
           </div>
-          <div className="text-xs text-muted">Compression</div>
+          <div className="text-xs text-ink-muted">Compression</div>
         </div>
       </div>
 
-      <p className="text-sm text-muted text-center">
+      <p className="text-sm text-ink-muted text-center">
         Common letters (E, T, A) get shorter codes, saving bits overall!
       </p>
     </div>

@@ -78,56 +78,56 @@ export function Chapter6MutualInfo() {
 
         <div className="grid md:grid-cols-2 gap-4 mb-6">
           <motion.div
-            className="p-4 bg-blue-50 rounded-xl"
+            className="p-4 panel border-l-4 border-primary"
             initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
           >
-            <h4 className="font-semibold text-blue-700 mb-2">As Uncertainty Reduction</h4>
+            <h4 className="font-semibold text-primary mb-2">As Uncertainty Reduction</h4>
             <code className="text-sm">I(X;Y) = H(X) - H(X|Y)</code>
-            <p className="text-xs text-blue-600 mt-2">
+            <p className="text-xs text-ink-muted mt-2">
               "How much does knowing Y reduce uncertainty about X?"
             </p>
           </motion.div>
 
           <motion.div
-            className="p-4 bg-amber-50 rounded-xl"
+            className="p-4 panel border-l-4 border-accent"
             initial={{ opacity: 0, x: 20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
           >
-            <h4 className="font-semibold text-amber-700 mb-2">As Overlap</h4>
+            <h4 className="font-semibold text-accent mb-2">As Overlap</h4>
             <code className="text-sm">I(X;Y) = H(X) + H(Y) - H(X,Y)</code>
-            <p className="text-xs text-amber-600 mt-2">
+            <p className="text-xs text-ink-muted mt-2">
               "Total individual entropies minus joint entropy"
             </p>
           </motion.div>
 
           <motion.div
-            className="p-4 bg-green-50 rounded-xl"
+            className="p-4 panel border-l-4 border-highlight"
             initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.2 }}
           >
-            <h4 className="font-semibold text-green-700 mb-2">As KL Divergence</h4>
+            <h4 className="font-semibold text-highlight mb-2">As KL Divergence</h4>
             <code className="text-sm">I(X;Y) = D_KL(P(X,Y) || P(X)P(Y))</code>
-            <p className="text-xs text-green-600 mt-2">
+            <p className="text-xs text-ink-muted mt-2">
               "How different is the joint from independence?"
             </p>
           </motion.div>
 
           <motion.div
-            className="p-4 bg-purple-50 rounded-xl"
+            className="p-4 panel border-l-4 border-primary"
             initial={{ opacity: 0, x: 20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.3 }}
           >
-            <h4 className="font-semibold text-purple-700 mb-2">Symmetric!</h4>
+            <h4 className="font-semibold text-primary mb-2">Symmetric</h4>
             <code className="text-sm">I(X;Y) = I(Y;X)</code>
-            <p className="text-xs text-purple-600 mt-2">
+            <p className="text-xs text-ink-muted mt-2">
               "X tells you as much about Y as Y tells you about X"
             </p>
           </motion.div>
@@ -139,7 +139,7 @@ export function Chapter6MutualInfo() {
 
         <div className="space-y-3">
           <motion.div
-            className="p-4 bg-surface rounded-xl flex items-start gap-3"
+            className="p-4 panel flex items-start gap-3"
             initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -154,7 +154,7 @@ export function Chapter6MutualInfo() {
           </motion.div>
 
           <motion.div
-            className="p-4 bg-surface rounded-xl flex items-start gap-3"
+            className="p-4 panel flex items-start gap-3"
             initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -170,7 +170,7 @@ export function Chapter6MutualInfo() {
           </motion.div>
 
           <motion.div
-            className="p-4 bg-surface rounded-xl flex items-start gap-3"
+            className="p-4 panel flex items-start gap-3"
             initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -186,7 +186,7 @@ export function Chapter6MutualInfo() {
           </motion.div>
 
           <motion.div
-            className="p-4 bg-surface rounded-xl flex items-start gap-3"
+            className="p-4 panel flex items-start gap-3"
             initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -208,7 +208,7 @@ export function Chapter6MutualInfo() {
 
         <div className="grid md:grid-cols-2 gap-4">
           <motion.div
-            className="p-4 bg-surface rounded-xl"
+            className="p-4 panel"
             initial={{ opacity: 0, scale: 0.95 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
@@ -221,7 +221,7 @@ export function Chapter6MutualInfo() {
           </motion.div>
 
           <motion.div
-            className="p-4 bg-surface rounded-xl"
+            className="p-4 panel"
             initial={{ opacity: 0, scale: 0.95 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
@@ -235,7 +235,7 @@ export function Chapter6MutualInfo() {
           </motion.div>
 
           <motion.div
-            className="p-4 bg-surface rounded-xl"
+            className="p-4 panel"
             initial={{ opacity: 0, scale: 0.95 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
@@ -249,13 +249,13 @@ export function Chapter6MutualInfo() {
           </motion.div>
 
           <motion.div
-            className="p-4 bg-surface rounded-xl"
+            className="p-4 panel"
             initial={{ opacity: 0, scale: 0.95 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
             transition={{ delay: 0.3 }}
           >
-            <h4 className="font-semibold mb-2">🧠 Neuroscience</h4>
+            <h4 className="font-semibold mb-2">Neuroscience</h4>
             <p className="text-sm text-secondary">
               Understanding information flow between brain regions by measuring
               mutual information in neural activity.
@@ -270,12 +270,12 @@ export function Chapter6MutualInfo() {
             <Paragraph>
               All the entropy relationships in one place:
             </Paragraph>
-            <div className="p-4 bg-slate-50 rounded-lg font-mono text-sm space-y-2">
+            <div className="p-4 bg-paper border border-border rounded-lg font-mono text-sm space-y-2">
               <div><strong>Mutual Information:</strong></div>
               <div>I(X;Y) = H(X) - H(X|Y) = H(Y) - H(Y|X)</div>
               <div>I(X;Y) = H(X) + H(Y) - H(X,Y)</div>
               <div>I(X;Y) = D_KL(P(X,Y) || P(X)P(Y))</div>
-              <div className="pt-2 border-t border-slate-300">
+              <div className="pt-2 border-t border-border">
                 <strong>Venn Diagram Identity:</strong>
               </div>
               <div>H(X,Y) = H(X) + H(Y) - I(X;Y)</div>
@@ -286,7 +286,7 @@ export function Chapter6MutualInfo() {
       </Section>
 
       <motion.div
-        className="mt-12 p-6 bg-gradient-to-r from-primary/5 to-accent/5 rounded-xl text-center"
+        className="mt-12 p-6 panel text-center"
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
@@ -325,10 +325,10 @@ function MedicalTestDemo() {
   const hDisease = entropy([pD0, pD1]);
 
   return (
-    <div className="p-6 bg-surface rounded-xl space-y-6">
+    <div className="p-6 panel space-y-6">
       <div className="grid md:grid-cols-3 gap-4">
         <div>
-          <label className="block text-sm text-muted mb-1">
+          <label className="block text-sm text-ink-muted mb-1">
             Disease Prevalence
           </label>
           <input
@@ -338,14 +338,14 @@ function MedicalTestDemo() {
             step="0.01"
             value={prevalence}
             onChange={(e) => setPrevalence(parseFloat(e.target.value))}
-            className="w-full accent-primary"
+            className="w-full accent-accent"
           />
           <div className="text-sm font-mono text-center">
             {(prevalence * 100).toFixed(0)}%
           </div>
         </div>
         <div>
-          <label className="block text-sm text-muted mb-1">
+          <label className="block text-sm text-ink-muted mb-1">
             Sensitivity (True Positive)
           </label>
           <input
@@ -355,14 +355,14 @@ function MedicalTestDemo() {
             step="0.01"
             value={sensitivity}
             onChange={(e) => setSensitivity(parseFloat(e.target.value))}
-            className="w-full accent-green-500"
+            className="w-full accent-accent"
           />
           <div className="text-sm font-mono text-center">
             {(sensitivity * 100).toFixed(0)}%
           </div>
         </div>
         <div>
-          <label className="block text-sm text-muted mb-1">
+          <label className="block text-sm text-ink-muted mb-1">
             Specificity (True Negative)
           </label>
           <input
@@ -372,7 +372,7 @@ function MedicalTestDemo() {
             step="0.01"
             value={specificity}
             onChange={(e) => setSpecificity(parseFloat(e.target.value))}
-            className="w-full accent-blue-500"
+            className="w-full accent-accent"
           />
           <div className="text-sm font-mono text-center">
             {(specificity * 100).toFixed(0)}%
@@ -381,35 +381,35 @@ function MedicalTestDemo() {
       </div>
 
       <div className="grid md:grid-cols-3 gap-4">
-        <div className="p-4 bg-white rounded-lg text-center">
-          <div className="text-sm text-muted mb-1">H(Disease)</div>
+        <div className="p-4 bg-paper border border-border rounded-lg text-center">
+          <div className="text-sm text-ink-muted mb-1">H(Disease)</div>
           <div className="text-2xl font-mono font-bold text-primary">
             {hDisease.toFixed(3)}
           </div>
-          <div className="text-xs text-muted">bits</div>
+          <div className="text-xs text-ink-muted">bits</div>
         </div>
-        <div className="p-4 bg-white rounded-lg text-center">
-          <div className="text-sm text-muted mb-1">I(Disease; Test)</div>
+        <div className="p-4 bg-paper border border-border rounded-lg text-center">
+          <div className="text-sm text-ink-muted mb-1">I(Disease; Test)</div>
           <motion.div
-            className="text-2xl font-mono font-bold text-green-600"
+            className="text-2xl font-mono font-bold text-accent"
             key={mi.toFixed(3)}
             initial={{ scale: 1.1 }}
             animate={{ scale: 1 }}
           >
             {mi.toFixed(3)}
           </motion.div>
-          <div className="text-xs text-muted">bits</div>
+          <div className="text-xs text-ink-muted">bits</div>
         </div>
-        <div className="p-4 bg-white rounded-lg text-center">
-          <div className="text-sm text-muted mb-1">Information Captured</div>
-          <div className="text-2xl font-mono font-bold text-amber-600">
+        <div className="p-4 bg-paper border border-border rounded-lg text-center">
+          <div className="text-sm text-ink-muted mb-1">Information Captured</div>
+          <div className="text-2xl font-mono font-bold text-highlight">
             {((mi / hDisease) * 100).toFixed(0)}%
           </div>
-          <div className="text-xs text-muted">of max</div>
+          <div className="text-xs text-ink-muted">of max</div>
         </div>
       </div>
 
-      <p className="text-sm text-muted text-center">
+      <p className="text-sm text-ink-muted text-center">
         {mi / hDisease > 0.8
           ? "This test captures most of the information about disease status!"
           : mi / hDisease > 0.5

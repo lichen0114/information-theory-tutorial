@@ -43,7 +43,7 @@ function App() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-gradient-mesh">
+    <div className="min-h-screen">
       <ScrollProgress />
       <ChapterNav
         currentChapter={currentChapter}
@@ -52,128 +52,95 @@ function App() {
 
       {/* Main content */}
       <main className="lg:ml-64">
-        <div className="max-w-3xl mx-auto px-6 py-8">
-          {/* Hero section with gradient background and floating orbs */}
+        <div className="max-w-4xl mx-auto px-6 py-10">
+          {/* Hero section */}
           <motion.header
-            className="py-20 text-center relative overflow-hidden"
-            initial={{ opacity: 0, y: 30 }}
+            className="py-12"
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
+            transition={{ duration: 0.7 }}
           >
-            {/* Animated floating orbs */}
-            <div className="absolute inset-0 overflow-hidden pointer-events-none">
-              <motion.div
-                className="absolute top-10 left-10 w-72 h-72 bg-primary-300/30 rounded-full blur-3xl"
-                animate={{
-                  x: [0, 30, 0],
-                  y: [0, -20, 0],
-                }}
-                transition={{
-                  duration: 8,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                }}
-              />
-              <motion.div
-                className="absolute top-20 right-10 w-96 h-96 bg-sky-300/20 rounded-full blur-3xl"
-                animate={{
-                  x: [0, -20, 0],
-                  y: [0, 30, 0],
-                }}
-                transition={{
-                  duration: 10,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                  delay: 1,
-                }}
-              />
-              <motion.div
-                className="absolute -bottom-20 left-1/3 w-80 h-80 bg-violet-300/25 rounded-full blur-3xl"
-                animate={{
-                  x: [0, 25, 0],
-                  y: [0, -15, 0],
-                }}
-                transition={{
-                  duration: 7,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                  delay: 2,
-                }}
-              />
-            </div>
-
-            {/* Content */}
-            <div className="relative z-10">
-              <motion.div
-                className="inline-block mb-8"
-                initial={{ scale: 0 }}
-                animate={{ scale: 1 }}
-                transition={{ delay: 0.2, type: 'spring', stiffness: 200 }}
-              >
-                {/* Gradient icon container */}
-                <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-primary-500 to-violet-600 flex items-center justify-center shadow-elevated-lg shadow-primary-500/30">
-                  <span className="text-4xl">📊</span>
+            <div className="grid gap-10 lg:grid-cols-[1.2fr,0.8fr] items-center">
+              <div>
+                <div className="smallcaps mb-3">Interactive Tutorial</div>
+                <h1 className="text-4xl md:text-6xl font-serif text-ink mb-5">
+                  Information Theory
+                </h1>
+                <p className="text-lg md:text-xl text-secondary max-w-xl leading-relaxed">
+                  An interactive exploration of how we measure, compress, and
+                  transmit information — no math background required.
+                </p>
+                <div className="mt-6 flex flex-wrap gap-3">
+                  <span className="chip">7 Chapters</span>
+                  <span className="chip">Hands-on Visuals</span>
+                  <span className="chip">Beginner Friendly</span>
                 </div>
-              </motion.div>
+              </div>
 
-              <h1 className="text-4xl md:text-6xl font-bold mb-6">
-                <span className="text-gradient">Information Theory</span>
-              </h1>
-
-              <p className="text-xl text-secondary max-w-xl mx-auto mb-10 leading-relaxed">
-                An interactive exploration of how we measure, compress, and
-                transmit information — no math background required.
-              </p>
-
-              <motion.div
-                className="flex flex-wrap justify-center gap-4 text-sm"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.4 }}
-              >
-                <span className="px-4 py-2 glass rounded-full text-primary-700 font-medium shadow-sm border border-primary-200/50">
-                  7 Interactive Chapters
-                </span>
-                <span className="px-4 py-2 glass rounded-full text-emerald-700 font-medium shadow-sm border border-emerald-200/50">
-                  Hands-on Visualizations
-                </span>
-                <span className="px-4 py-2 glass rounded-full text-amber-700 font-medium shadow-sm border border-amber-200/50">
-                  Beginner Friendly
-                </span>
-              </motion.div>
+              <div className="panel p-6">
+                <div className="smallcaps mb-4">Overview</div>
+                <div className="space-y-4">
+                  <div className="flex items-start justify-between gap-6">
+                    <div>
+                      <div className="font-semibold text-ink">Foundations</div>
+                      <p className="text-sm text-ink-muted">
+                        Surprise, entropy, and encoding fundamentals.
+                      </p>
+                    </div>
+                    <span className="font-mono text-primary text-sm">01–03</span>
+                  </div>
+                  <div className="flex items-start justify-between gap-6">
+                    <div>
+                      <div className="font-semibold text-ink">Inference</div>
+                      <p className="text-sm text-ink-muted">
+                        Cross-entropy, joint entropy, and mutual information.
+                      </p>
+                    </div>
+                    <span className="font-mono text-primary text-sm">04–06</span>
+                  </div>
+                  <div className="flex items-start justify-between gap-6">
+                    <div>
+                      <div className="font-semibold text-ink">Communication</div>
+                      <p className="text-sm text-ink-muted">
+                        Noisy channels and capacity limits.
+                      </p>
+                    </div>
+                    <span className="font-mono text-primary text-sm">07</span>
+                  </div>
+                </div>
+              </div>
             </div>
           </motion.header>
 
           {/* Introduction */}
           <motion.section
-            className="py-8 mb-12 relative"
-            initial={{ opacity: 0, y: 20 }}
+            className="py-8 mb-12"
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.6 }}
+            transition={{ delay: 0.2 }}
           >
-            <h2 className="text-2xl font-semibold mb-4 flex items-center gap-3">
-              <span className="w-2 h-2 rounded-full bg-gradient-to-r from-primary-500 to-violet-500"></span>
+            <h2 className="text-2xl md:text-3xl font-serif text-ink mb-4">
               What You'll Learn
             </h2>
             <p className="text-secondary mb-6">
               Information theory is the mathematical study of how we communicate.
               Developed by Claude Shannon in 1948, it answers fundamental questions like:
             </p>
-            <ul className="space-y-3 mb-6">
-              <li className="flex items-start gap-3">
-                <span className="text-gradient font-bold">→</span>
+            <ul className="divide-y divide-border border-y border-border mb-6">
+              <li className="flex items-start gap-3 py-3">
+                <span className="text-accent font-semibold">›</span>
                 <span>How do we measure information?</span>
               </li>
-              <li className="flex items-start gap-3">
-                <span className="text-gradient font-bold">→</span>
+              <li className="flex items-start gap-3 py-3">
+                <span className="text-accent font-semibold">›</span>
                 <span>What's the smallest way to represent a message?</span>
               </li>
-              <li className="flex items-start gap-3">
-                <span className="text-gradient font-bold">→</span>
+              <li className="flex items-start gap-3 py-3">
+                <span className="text-accent font-semibold">›</span>
                 <span>How fast can we communicate through noisy channels?</span>
               </li>
-              <li className="flex items-start gap-3">
-                <span className="text-gradient font-bold">→</span>
+              <li className="flex items-start gap-3 py-3">
+                <span className="text-accent font-semibold">›</span>
                 <span>Why do some things tell us more than others?</span>
               </li>
             </ul>
@@ -184,7 +151,7 @@ function App() {
             </p>
           </motion.section>
 
-          <hr className="border-slate-200/60 mb-12" />
+          <div className="section-divider mb-12" />
 
           {/* Chapters */}
           <Chapter1Surprise />
@@ -196,24 +163,22 @@ function App() {
           <Chapter7Channels />
 
           {/* Footer */}
-          <footer className="py-16 text-center text-muted text-sm border-t border-slate-200/60 mt-16">
-            <div className="glass-subtle rounded-2xl p-8 inline-block">
-              <p className="mb-3">
-                Built with React, TypeScript, Framer Motion, and Tailwind CSS.
-              </p>
-              <p>
-                Inspired by{' '}
-                <a
-                  href="https://explorabl.es/"
-                  className="text-gradient font-medium hover:opacity-80 transition-opacity"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Explorable Explanations
-                </a>
-                .
-              </p>
-            </div>
+          <footer className="py-10 text-center text-ink-muted text-sm border-t border-border mt-16">
+            <p className="mb-2">
+              Built with React, TypeScript, Framer Motion, and Tailwind CSS.
+            </p>
+            <p>
+              Inspired by{' '}
+              <a
+                href="https://explorabl.es/"
+                className="text-primary hover:underline"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Explorable Explanations
+              </a>
+              .
+            </p>
           </footer>
         </div>
       </main>

@@ -29,10 +29,10 @@ export function FormulaHighlight({
             return (
               <motion.span
                 key={i}
-                className={`px-2 py-1 rounded cursor-pointer transition-colors ${
+                className={`px-2 py-1 rounded cursor-pointer transition-colors border ${
                   isActive
-                    ? 'bg-primary text-white'
-                    : 'bg-surface hover:bg-primary/10'
+                    ? 'bg-paper border-accent text-ink'
+                    : 'border-transparent text-ink-muted hover:bg-paper hover:border-border'
                 }`}
                 onMouseEnter={() => setActiveSymbol(symbol)}
                 onMouseLeave={() => setActiveSymbol(null)}
@@ -42,13 +42,13 @@ export function FormulaHighlight({
                 {symbol}
                 {explanation && isActive && (
                   <motion.div
-                    className="absolute left-1/2 -translate-x-1/2 mt-2 px-3 py-2 bg-slate-800 text-white text-sm rounded-lg shadow-lg z-10 whitespace-nowrap"
+                    className="absolute left-1/2 -translate-x-1/2 mt-2 px-3 py-2 bg-ink text-paper text-sm rounded-lg shadow-lg z-10 whitespace-nowrap"
                     initial={{ opacity: 0, y: -10 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -10 }}
                   >
                     {explanation}
-                    <div className="absolute -top-1 left-1/2 -translate-x-1/2 w-2 h-2 bg-slate-800 rotate-45" />
+                    <div className="absolute -top-1 left-1/2 -translate-x-1/2 w-2 h-2 bg-ink rotate-45" />
                   </motion.div>
                 )}
               </motion.span>
@@ -75,9 +75,9 @@ export function FormulaReveal({
   const [isOpen, setIsOpen] = useState(defaultOpen);
 
   return (
-    <div className="border border-slate-200 rounded-lg overflow-hidden">
+    <div className="border border-border rounded-lg overflow-hidden">
       <button
-        className="w-full px-4 py-3 flex items-center justify-between bg-surface hover:bg-slate-100 transition-colors"
+        className="w-full px-4 py-3 flex items-center justify-between bg-surface hover:bg-paper transition-colors"
         onClick={() => setIsOpen(!isOpen)}
       >
         <span className="text-sm font-medium text-secondary">{title}</span>
@@ -86,7 +86,7 @@ export function FormulaReveal({
           transition={{ type: 'spring', stiffness: 300, damping: 25 }}
         >
           <svg
-            className="w-5 h-5 text-muted"
+            className="w-5 h-5 text-ink-muted"
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"
@@ -109,7 +109,7 @@ export function FormulaReveal({
         transition={{ type: 'spring', stiffness: 300, damping: 30 }}
         className="overflow-hidden"
       >
-        <div className="px-4 py-4 border-t border-slate-200 bg-white">
+        <div className="px-4 py-4 border-t border-border bg-surface">
           {children}
         </div>
       </motion.div>
@@ -124,10 +124,10 @@ interface MathBlockProps {
 
 export function MathBlock({ children, description }: MathBlockProps) {
   return (
-    <div className="my-4 p-4 bg-surface rounded-lg text-center">
-      <div className="text-xl font-mono text-text">{children}</div>
+    <div className="my-4 p-4 bg-paper rounded-lg text-center border border-border">
+      <div className="text-xl font-mono text-ink">{children}</div>
       {description && (
-        <p className="mt-2 text-sm text-muted">{description}</p>
+        <p className="mt-2 text-sm text-ink-muted">{description}</p>
       )}
     </div>
   );

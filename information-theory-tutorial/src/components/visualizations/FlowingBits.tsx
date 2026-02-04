@@ -45,14 +45,14 @@ export function FlowingBits({
 
   return (
     <div
-      className="relative overflow-hidden bg-slate-900 rounded-lg"
+      className="relative overflow-hidden bg-ink rounded-lg"
       style={{ height }}
     >
       {bits.map((bit) => (
         <motion.span
           key={bit.id}
           className={`absolute font-mono text-lg font-bold ${
-            bit.value === 1 ? 'text-primary' : 'text-muted'
+            bit.value === 1 ? 'text-paper' : 'text-paper/60'
           }`}
           style={{ top: height / 2 - 12 }}
           initial={{ x: -20, opacity: 0 }}
@@ -93,7 +93,7 @@ export function BitStream({
               ? 'bg-accent text-white'
               : bit === '1'
               ? 'bg-primary/20 text-primary'
-              : 'bg-slate-100 text-muted'
+              : 'bg-paper text-ink-muted'
           }`}
           initial={animateIn ? { opacity: 0, y: -10 } : false}
           animate={{ opacity: 1, y: 0 }}
@@ -140,7 +140,7 @@ export function AnimatedBitCounter({
 
   return (
     <div className="flex flex-col items-center">
-      {label && <span className="text-sm text-muted mb-1">{label}</span>}
+      {label && <span className="text-sm text-ink-muted mb-1">{label}</span>}
       <div className="flex items-baseline gap-1">
         <motion.span
           className="text-3xl font-mono font-bold text-primary"
@@ -151,7 +151,7 @@ export function AnimatedBitCounter({
         >
           {displayValue.toFixed(2)}
         </motion.span>
-        <span className="text-sm text-muted">{unit}</span>
+        <span className="text-sm text-ink-muted">{unit}</span>
       </div>
     </div>
   );

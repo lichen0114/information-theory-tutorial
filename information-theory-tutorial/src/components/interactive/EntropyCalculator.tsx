@@ -14,9 +14,9 @@ export function EntropyCalculator({ probs, labels }: EntropyCalculatorProps) {
   const efficiency = entropyValue / maxEntropy;
 
   return (
-    <div className="p-6 bg-surface rounded-xl w-full max-w-md">
+    <div className="p-6 panel w-full max-w-md">
       <div className="flex items-center justify-between mb-4">
-        <h3 className="text-lg font-semibold text-text">Entropy</h3>
+        <h3 className="text-lg font-semibold text-ink">Entropy</h3>
         <motion.div
           className="text-3xl font-mono font-bold text-primary"
           key={entropyValue.toFixed(3)}
@@ -24,19 +24,19 @@ export function EntropyCalculator({ probs, labels }: EntropyCalculatorProps) {
           animate={{ scale: 1 }}
         >
           {entropyValue.toFixed(3)}
-          <span className="text-sm font-normal text-muted ml-1">bits</span>
+          <span className="text-sm font-normal text-ink-muted ml-1">bits</span>
         </motion.div>
       </div>
 
       {/* Visual meter */}
       <div className="mb-4">
-        <div className="flex justify-between text-xs text-muted mb-1">
+        <div className="flex justify-between text-xs text-ink-muted mb-1">
           <span>Certain</span>
           <span>Max uncertainty</span>
         </div>
-        <div className="h-3 bg-slate-200 rounded-full overflow-hidden">
+        <div className="h-3 bg-border rounded-full overflow-hidden">
           <motion.div
-            className="h-full bg-gradient-to-r from-green-400 via-yellow-400 to-red-400"
+            className="h-full bg-accent/70"
             animate={{ width: `${efficiency * 100}%` }}
             transition={{ type: 'spring', stiffness: 300, damping: 30 }}
           />
@@ -56,14 +56,14 @@ export function EntropyCalculator({ probs, labels }: EntropyCalculatorProps) {
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: i * 0.05 }}
             >
-              <span className="w-8 text-muted">{labels?.[i] || i + 1}</span>
-              <div className="flex-1 h-2 bg-slate-200 rounded-full overflow-hidden">
+              <span className="w-8 text-ink-muted">{labels?.[i] || i + 1}</span>
+              <div className="flex-1 h-2 bg-border rounded-full overflow-hidden">
                 <motion.div
                   className="h-full bg-primary/60"
                   animate={{ width: `${(contribution / entropyValue) * 100}%` }}
                 />
               </div>
-              <span className="w-16 text-right font-mono text-xs text-muted">
+              <span className="w-16 text-right font-mono text-xs text-ink-muted">
                 +{contribution.toFixed(3)}
               </span>
             </motion.div>
@@ -71,7 +71,7 @@ export function EntropyCalculator({ probs, labels }: EntropyCalculatorProps) {
         })}
       </div>
 
-      <div className="mt-4 pt-4 border-t border-slate-200 text-sm text-muted">
+      <div className="mt-4 pt-4 border-t border-border text-sm text-ink-muted">
         <p>
           Each outcome contributes -{'{'}p × log₂(p){'}'} bits to the total entropy.
         </p>
@@ -99,8 +99,8 @@ export function WeatherEntropy({ className = '' }: WeatherEntropyProps) {
   };
 
   return (
-    <div className={`p-6 bg-surface rounded-xl ${className}`}>
-      <h3 className="text-lg font-semibold text-text mb-4">
+    <div className={`p-6 panel ${className}`}>
+      <h3 className="text-lg font-semibold text-ink mb-4">
         Weather Uncertainty
       </h3>
 
@@ -112,7 +112,7 @@ export function WeatherEntropy({ className = '' }: WeatherEntropyProps) {
             className={`px-3 py-1.5 text-sm rounded-lg transition-colors ${
               selectedCity === city
                 ? 'bg-primary text-white'
-                : 'bg-white hover:bg-slate-100'
+                : 'bg-surface border border-border hover:bg-paper'
             }`}
             onClick={() => setSelectedCity(city as keyof typeof weatherDistributions)}
           >
@@ -132,7 +132,7 @@ export function WeatherEntropy({ className = '' }: WeatherEntropyProps) {
             transition={{ delay: i * 0.1 }}
           >
             <div className="text-3xl mb-1">{weatherEmojis[weather]}</div>
-            <div className="text-sm text-muted capitalize">{weather}</div>
+            <div className="text-sm text-ink-muted capitalize">{weather}</div>
             <motion.div
               className="text-lg font-mono font-medium text-primary"
               key={`${selectedCity}-${weather}`}
@@ -146,8 +146,8 @@ export function WeatherEntropy({ className = '' }: WeatherEntropyProps) {
       </div>
 
       {/* Entropy result */}
-      <div className="p-4 bg-white rounded-lg text-center">
-        <div className="text-sm text-muted mb-1">Uncertainty about tomorrow's weather</div>
+      <div className="p-4 bg-paper border border-border rounded-lg text-center">
+        <div className="text-sm text-ink-muted mb-1">Uncertainty about tomorrow's weather</div>
         <motion.div
           className="text-3xl font-mono font-bold text-primary"
           key={`${selectedCity}-entropy`}
@@ -156,7 +156,7 @@ export function WeatherEntropy({ className = '' }: WeatherEntropyProps) {
         >
           {entropyValue.toFixed(2)} bits
         </motion.div>
-        <p className="text-sm text-muted mt-2">
+        <p className="text-sm text-ink-muted mt-2">
           {entropyValue < 1
             ? "Pretty predictable weather!"
             : entropyValue < 1.4

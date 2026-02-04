@@ -9,14 +9,12 @@ interface ProbabilityAreaProps {
 }
 
 const defaultColors = [
-  '#2563eb', // blue
-  '#f59e0b', // amber
-  '#10b981', // emerald
-  '#8b5cf6', // violet
-  '#ef4444', // red
-  '#06b6d4', // cyan
-  '#ec4899', // pink
-  '#84cc16', // lime
+  '#1D3557', // primary
+  '#0F766E', // accent
+  '#B0892E', // highlight
+  '#4A5568', // ink-muted
+  '#7A8798', // muted
+  '#0B1220', // ink
 ];
 
 export function ProbabilityArea({

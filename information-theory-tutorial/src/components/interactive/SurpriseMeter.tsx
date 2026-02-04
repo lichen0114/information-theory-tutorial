@@ -35,11 +35,11 @@ export function SurpriseMeter({
         max={maxSurprise}
         label="Surprise"
         unit="bits"
-        color={surpriseValue > 3 ? '#f59e0b' : '#2563eb'}
+        color={surpriseValue > 3 ? '#B0892E' : '#1D3557'}
       />
 
       <div className="text-center">
-        <div className="text-sm text-muted mb-1">
+        <div className="text-sm text-ink-muted mb-1">
           When something with probability <span className="font-mono text-primary">{(probability * 100).toFixed(1)}%</span> happens...
         </div>
         <motion.div
@@ -55,7 +55,7 @@ export function SurpriseMeter({
       {showSlider && (
         <div className="w-full space-y-2">
           <div className="flex justify-between text-sm">
-            <span className="text-muted">Probability</span>
+            <span className="text-ink-muted">Probability</span>
             <span className="font-mono text-primary">{(probability * 100).toFixed(1)}%</span>
           </div>
           <input
@@ -65,12 +65,12 @@ export function SurpriseMeter({
             step="0.001"
             value={probability}
             onChange={(e) => onProbabilityChange?.(parseFloat(e.target.value))}
-            className="w-full h-2 bg-surface rounded-lg appearance-none cursor-pointer accent-primary"
+            className="w-full h-2 bg-border rounded-lg appearance-none cursor-pointer accent-accent"
           />
         </div>
       )}
 
-      <div className="text-sm text-muted text-center max-w-xs">
+      <div className="text-sm text-ink-muted text-center max-w-xs">
         The less likely something is, the more surprising (informative) it is when it happens.
       </div>
     </div>
@@ -97,16 +97,16 @@ export function SurpriseExamples({ className = '' }: SurpriseExamplesProps) {
         return (
           <motion.div
             key={example.event}
-            className="flex items-center gap-4 p-3 bg-surface rounded-lg"
+            className="flex items-center gap-4 p-3 bg-surface border border-border rounded-lg"
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: i * 0.1 }}
           >
             <div className="flex-1">
-              <div className="text-sm font-medium text-text">
+              <div className="text-sm font-medium text-ink">
                 {example.event}
               </div>
-              <div className="text-xs text-muted">
+              <div className="text-xs text-ink-muted">
                 P = {(example.probability * 100).toFixed(4)}%
               </div>
             </div>
@@ -114,7 +114,7 @@ export function SurpriseExamples({ className = '' }: SurpriseExamplesProps) {
               <div className="font-mono text-primary font-medium">
                 {surpriseValue.toFixed(2)}
               </div>
-              <div className="text-xs text-muted">bits</div>
+              <div className="text-xs text-ink-muted">bits</div>
             </div>
           </motion.div>
         );

@@ -33,7 +33,7 @@ export function AnimatedBar({
             {label}
           </span>
         )}
-        <div className="flex-1 h-8 bg-surface rounded-lg overflow-hidden relative">
+        <div className="flex-1 h-8 bg-paper border border-border rounded-lg overflow-hidden relative">
           <motion.div
             className={`h-full ${color} rounded-lg`}
             initial={{ width: 0 }}
@@ -63,7 +63,7 @@ export function AnimatedBar({
   return (
     <div className="flex flex-col items-center gap-2">
       <div
-        className="relative bg-surface rounded-lg overflow-hidden w-12"
+        className="relative bg-paper border border-border rounded-lg overflow-hidden w-12"
         style={{ height }}
       >
         <motion.div
@@ -79,10 +79,10 @@ export function AnimatedBar({
         />
       </div>
       {label && (
-        <span className="text-sm font-medium text-text">{label}</span>
+        <span className="text-sm font-medium text-ink">{label}</span>
       )}
       {sublabel && (
-        <span className="text-xs text-muted font-mono">{sublabel}</span>
+        <span className="text-xs text-ink-muted font-mono">{sublabel}</span>
       )}
       {showValue && (
         <motion.span

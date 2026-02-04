@@ -47,11 +47,8 @@ export function CoinFlipper({ initialBias = 0.5, onFlip }: CoinFlipperProps) {
 
   return (
     <div className="flex flex-col items-center gap-6 p-6 w-full max-w-md">
-      {/* Coin with glow effect */}
+      {/* Coin */}
       <div className="relative" style={{ perspective: 600 }}>
-        {/* Glow behind coin */}
-        <div className="absolute inset-0 w-28 h-28 -left-2 -top-2 bg-gradient-to-br from-amber-400/40 to-orange-500/40 rounded-full blur-xl" />
-
         <motion.div
           className="w-24 h-24 rounded-full cursor-pointer relative"
           style={{ transformStyle: 'preserve-3d' }}
@@ -62,27 +59,27 @@ export function CoinFlipper({ initialBias = 0.5, onFlip }: CoinFlipperProps) {
         >
           {/* Heads side */}
           <div
-            className="absolute inset-0 rounded-full bg-gradient-to-br from-amber-300 via-amber-400 to-amber-600 flex items-center justify-center text-3xl font-bold text-amber-900 shadow-lg shadow-amber-500/40"
+            className="absolute inset-0 rounded-full bg-highlight flex items-center justify-center text-3xl font-bold text-ink shadow-sm border border-border"
             style={{ backfaceVisibility: 'hidden' }}
           >
-            <span className="drop-shadow-md">H</span>
+            H
           </div>
           {/* Tails side */}
           <div
-            className="absolute inset-0 rounded-full bg-gradient-to-br from-slate-200 via-slate-400 to-slate-600 flex items-center justify-center text-3xl font-bold text-slate-100 shadow-lg shadow-slate-500/40"
+            className="absolute inset-0 rounded-full bg-paper flex items-center justify-center text-3xl font-bold text-ink-muted shadow-sm border border-border"
             style={{
               backfaceVisibility: 'hidden',
               transform: 'rotateY(180deg)',
             }}
           >
-            <span className="drop-shadow-md">T</span>
+            T
           </div>
         </motion.div>
 
         {/* Click hint */}
         {!result && (
           <motion.p
-            className="absolute -bottom-8 left-1/2 -translate-x-1/2 text-sm text-muted whitespace-nowrap"
+            className="absolute -bottom-8 left-1/2 -translate-x-1/2 text-sm text-ink-muted whitespace-nowrap"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.5 }}
@@ -95,15 +92,15 @@ export function CoinFlipper({ initialBias = 0.5, onFlip }: CoinFlipperProps) {
       {/* Surprise display */}
       {lastSurprise !== null && (
         <motion.div
-          className="text-center p-4 bg-gradient-to-br from-slate-50 to-slate-100/80 rounded-xl"
-          initial={{ opacity: 0, y: 10, scale: 0.95 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
+          className="text-center p-4 panel"
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
         >
           <div className="text-lg">
             Result: <span className="font-bold">{result === 'H' ? 'Heads' : 'Tails'}</span>
           </div>
-          <div className="text-sm text-muted">
-            Surprise: <span className="font-mono text-gradient font-semibold">{lastSurprise.toFixed(2)} bits</span>
+          <div className="text-sm text-ink-muted">
+            Surprise: <span className="font-mono text-primary font-semibold">{lastSurprise.toFixed(2)} bits</span>
           </div>
         </motion.div>
       )}
@@ -111,34 +108,21 @@ export function CoinFlipper({ initialBias = 0.5, onFlip }: CoinFlipperProps) {
       {/* Bias slider */}
       <div className="w-full space-y-3">
         <div className="flex justify-between text-sm">
-          <span className="text-muted font-medium">Bias (P of Heads)</span>
-          <span className="font-mono text-gradient font-semibold">{(bias * 100).toFixed(0)}%</span>
+          <span className="text-ink-muted font-medium">Bias (P of Heads)</span>
+          <span className="font-mono text-primary font-semibold">{(bias * 100).toFixed(0)}%</span>
         </div>
 
-        {/* Custom styled slider */}
-        <div className="relative">
-          <div className="h-2 bg-gradient-to-r from-slate-200 via-slate-300 to-slate-200 rounded-full" />
-          <div
-            className="absolute top-0 h-2 bg-gradient-to-r from-primary-400 to-violet-500 rounded-full"
-            style={{ width: `${bias * 100}%` }}
-          />
-          <input
-            type="range"
-            min="0.01"
-            max="0.99"
-            step="0.01"
-            value={bias}
-            onChange={(e) => setBias(parseFloat(e.target.value))}
-            className="absolute top-0 w-full h-2 opacity-0 cursor-pointer"
-          />
-          {/* Custom thumb */}
-          <div
-            className="absolute top-1/2 -translate-y-1/2 w-5 h-5 bg-gradient-to-br from-primary-500 to-violet-600 rounded-full border-3 border-white shadow-lg shadow-primary-500/40 pointer-events-none"
-            style={{ left: `calc(${bias * 100}% - 10px)` }}
-          />
-        </div>
+        <input
+          type="range"
+          min="0.01"
+          max="0.99"
+          step="0.01"
+          value={bias}
+          onChange={(e) => setBias(parseFloat(e.target.value))}
+          className="w-full h-2 rounded-full bg-border accent-accent"
+        />
 
-        <div className="flex justify-between text-xs text-muted">
+        <div className="flex justify-between text-xs text-ink-muted">
           <span>Always Tails</span>
           <span>Fair</span>
           <span>Always Heads</span>
@@ -148,23 +132,22 @@ export function CoinFlipper({ initialBias = 0.5, onFlip }: CoinFlipperProps) {
       {/* Statistics */}
       {history.length > 0 && (
         <motion.div
-          className="w-full p-5 bg-gradient-to-br from-slate-50 to-white rounded-xl border border-slate-200/60 shadow-sm"
+          className="w-full p-5 panel"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
         >
-          <div className="text-sm font-semibold text-slate-700 mb-4 flex items-center gap-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-gradient-to-r from-primary-500 to-violet-500" />
+          <div className="text-sm font-semibold text-ink mb-4">
             Results ({history.length} flips)
           </div>
           <div className="flex gap-4">
             <div className="flex-1">
               <div className="flex items-center justify-between mb-2">
-                <span className="text-sm text-slate-600 font-medium">Heads</span>
-                <span className="font-mono text-sm font-semibold text-amber-600">{headsCount}</span>
+                <span className="text-sm text-ink-muted font-medium">Heads</span>
+                <span className="font-mono text-sm font-semibold text-highlight">{headsCount}</span>
               </div>
-              <div className="h-3 bg-slate-100 rounded-full overflow-hidden shadow-inner">
+              <div className="h-3 bg-border rounded-full overflow-hidden">
                 <motion.div
-                  className="h-full bg-gradient-to-r from-amber-400 to-amber-500 rounded-full"
+                  className="h-full bg-highlight rounded-full"
                   initial={{ width: 0 }}
                   animate={{ width: `${empiricalHeads * 100}%` }}
                   transition={{ type: 'spring', stiffness: 300, damping: 30 }}
@@ -173,12 +156,12 @@ export function CoinFlipper({ initialBias = 0.5, onFlip }: CoinFlipperProps) {
             </div>
             <div className="flex-1">
               <div className="flex items-center justify-between mb-2">
-                <span className="text-sm text-slate-600 font-medium">Tails</span>
-                <span className="font-mono text-sm font-semibold text-slate-600">{tailsCount}</span>
+                <span className="text-sm text-ink-muted font-medium">Tails</span>
+                <span className="font-mono text-sm font-semibold text-ink-muted">{tailsCount}</span>
               </div>
-              <div className="h-3 bg-slate-100 rounded-full overflow-hidden shadow-inner">
+              <div className="h-3 bg-border rounded-full overflow-hidden">
                 <motion.div
-                  className="h-full bg-gradient-to-r from-slate-400 to-slate-500 rounded-full"
+                  className="h-full bg-ink-muted rounded-full"
                   initial={{ width: 0 }}
                   animate={{ width: `${(1 - empiricalHeads) * 100}%` }}
                   transition={{ type: 'spring', stiffness: 300, damping: 30 }}
@@ -187,7 +170,7 @@ export function CoinFlipper({ initialBias = 0.5, onFlip }: CoinFlipperProps) {
             </div>
           </div>
           <button
-            className="mt-4 text-sm text-primary-600 hover:text-primary-700 font-medium transition-colors flex items-center gap-1"
+            className="mt-4 text-sm text-primary hover:text-primary/80 font-medium transition-colors flex items-center gap-1"
             onClick={() => history.clear()}
           >
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">

@@ -46,8 +46,8 @@ export function DistributionComparer({
       {/* Side-by-side distributions */}
       <div className="grid grid-cols-2 gap-6">
         {/* P distribution (Reality) */}
-        <div className="p-4 bg-blue-50 rounded-xl">
-          <h4 className="text-sm font-medium text-blue-800 mb-3">
+        <div className="p-4 panel">
+          <h4 className="text-sm font-medium text-primary mb-3">
             P - Reality (True Distribution)
           </h4>
           <div className="space-y-3">
@@ -55,7 +55,7 @@ export function DistributionComparer({
               <div key={i} className="space-y-1">
                 <div className="flex justify-between text-sm">
                   <span className="font-medium">{labels[i]}</span>
-                  <span className="font-mono text-blue-600">
+                  <span className="font-mono text-primary">
                     {(prob * 100).toFixed(0)}%
                   </span>
                 </div>
@@ -66,7 +66,7 @@ export function DistributionComparer({
                   step="0.01"
                   value={prob}
                   onChange={(e) => updateP(i, parseFloat(e.target.value))}
-                  className="w-full h-2 rounded-lg appearance-none cursor-pointer accent-blue-600 bg-blue-200"
+                  className="w-full h-2 rounded-lg appearance-none cursor-pointer accent-primary bg-border"
                 />
               </div>
             ))}
@@ -74,8 +74,8 @@ export function DistributionComparer({
         </div>
 
         {/* Q distribution (Assumption) */}
-        <div className="p-4 bg-amber-50 rounded-xl">
-          <h4 className="text-sm font-medium text-amber-800 mb-3">
+        <div className="p-4 panel">
+          <h4 className="text-sm font-medium text-highlight mb-3">
             Q - Assumption (Your Model)
           </h4>
           <div className="space-y-3">
@@ -83,7 +83,7 @@ export function DistributionComparer({
               <div key={i} className="space-y-1">
                 <div className="flex justify-between text-sm">
                   <span className="font-medium">{labels[i]}</span>
-                  <span className="font-mono text-amber-600">
+                  <span className="font-mono text-highlight">
                     {(prob * 100).toFixed(0)}%
                   </span>
                 </div>
@@ -94,7 +94,7 @@ export function DistributionComparer({
                   step="0.01"
                   value={prob}
                   onChange={(e) => updateQ(i, parseFloat(e.target.value))}
-                  className="w-full h-2 rounded-lg appearance-none cursor-pointer accent-amber-600 bg-amber-200"
+                  className="w-full h-2 rounded-lg appearance-none cursor-pointer accent-highlight bg-border"
                 />
               </div>
             ))}
@@ -108,12 +108,12 @@ export function DistributionComparer({
           <div key={i} className="flex flex-col items-center gap-2">
             <div className="flex items-end gap-1" style={{ height: 100 }}>
               <motion.div
-                className="w-6 bg-blue-500 rounded-t"
+                className="w-6 bg-primary rounded-t"
                 animate={{ height: p[i] * 100 }}
                 transition={{ type: 'spring', stiffness: 300, damping: 30 }}
               />
               <motion.div
-                className="w-6 bg-amber-500 rounded-t"
+                className="w-6 bg-highlight rounded-t"
                 animate={{ height: q[i] * 100 }}
                 transition={{ type: 'spring', stiffness: 300, damping: 30 }}
               />
@@ -126,48 +126,48 @@ export function DistributionComparer({
       {/* Legend */}
       <div className="flex justify-center gap-6 text-sm">
         <div className="flex items-center gap-2">
-          <div className="w-4 h-4 bg-blue-500 rounded" />
+          <div className="w-4 h-4 bg-primary rounded" />
           <span>Reality (P)</span>
         </div>
         <div className="flex items-center gap-2">
-          <div className="w-4 h-4 bg-amber-500 rounded" />
+          <div className="w-4 h-4 bg-highlight rounded" />
           <span>Assumption (Q)</span>
         </div>
       </div>
 
       {/* Results */}
       <div className="grid grid-cols-3 gap-4">
-        <div className="p-4 bg-surface rounded-xl text-center">
-          <div className="text-sm text-muted mb-1">H(P)</div>
-          <div className="text-xl font-mono font-bold text-blue-600">
+        <div className="p-4 panel text-center">
+          <div className="text-sm text-ink-muted mb-1">H(P)</div>
+          <div className="text-xl font-mono font-bold text-primary">
             {hP.toFixed(3)}
           </div>
-          <div className="text-xs text-muted">True entropy</div>
+          <div className="text-xs text-ink-muted">True entropy</div>
         </div>
-        <div className="p-4 bg-surface rounded-xl text-center">
-          <div className="text-sm text-muted mb-1">H(P,Q)</div>
-          <div className="text-xl font-mono font-bold text-purple-600">
+        <div className="p-4 panel text-center">
+          <div className="text-sm text-ink-muted mb-1">H(P,Q)</div>
+          <div className="text-xl font-mono font-bold text-accent">
             {hPQ.toFixed(3)}
           </div>
-          <div className="text-xs text-muted">Cross-entropy</div>
+          <div className="text-xs text-ink-muted">Cross-entropy</div>
         </div>
-        <div className="p-4 bg-surface rounded-xl text-center">
-          <div className="text-sm text-muted mb-1">D_KL(P||Q)</div>
+        <div className="p-4 panel text-center">
+          <div className="text-sm text-ink-muted mb-1">D_KL(P||Q)</div>
           <motion.div
             className="text-xl font-mono font-bold"
             animate={{
-              color: kl > 0.5 ? '#ef4444' : kl > 0.1 ? '#f59e0b' : '#10b981',
+              color: kl > 0.5 ? '#B0892E' : kl > 0.1 ? '#0F766E' : '#1D3557',
             }}
           >
             {kl.toFixed(3)}
           </motion.div>
-          <div className="text-xs text-muted">Extra bits wasted</div>
+          <div className="text-xs text-ink-muted">Extra bits wasted</div>
         </div>
       </div>
 
       {/* Interpretation */}
       <motion.div
-        className="p-4 bg-surface rounded-xl"
+        className="p-4 panel"
         key={kl.toFixed(2)}
         initial={{ opacity: 0.5 }}
         animate={{ opacity: 1 }}
@@ -186,13 +186,13 @@ export function DistributionComparer({
           ) : kl < 0.5 ? (
             <>
               Your assumption is off. You're wasting{' '}
-              <span className="font-mono text-amber-600">{kl.toFixed(3)}</span>{' '}
+              <span className="font-mono text-highlight">{kl.toFixed(3)}</span>{' '}
               extra bits per symbol due to wrong expectations.
             </>
           ) : (
             <>
               Your assumption is very wrong! You're wasting{' '}
-              <span className="font-mono text-red-600">{kl.toFixed(3)}</span>{' '}
+              <span className="font-mono text-highlight">{kl.toFixed(3)}</span>{' '}
               extra bits per symbol. Time to update your beliefs!
             </>
           )}

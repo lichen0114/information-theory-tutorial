@@ -108,7 +108,7 @@ export function Chapter1Surprise() {
               We use log base 2 so our units are in "bits". The negative sign makes
               sure rare events (low p) give high surprise (high I).
             </Paragraph>
-            <div className="p-3 bg-slate-50 rounded-lg font-mono text-sm">
+            <div className="p-3 bg-paper border border-border rounded-lg font-mono text-sm">
               <div>• p = 0.5 (fair coin) → I = -log₂(0.5) = 1 bit</div>
               <div>• p = 0.25 (1 in 4) → I = -log₂(0.25) = 2 bits</div>
               <div>• p = 0.125 (1 in 8) → I = -log₂(0.125) = 3 bits</div>
@@ -135,7 +135,7 @@ export function Chapter1Surprise() {
       </Section>
 
       <motion.div
-        className="mt-12 p-6 bg-gradient-to-r from-primary/5 to-accent/5 rounded-xl text-center"
+        className="mt-12 p-6 panel text-center"
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}

@@ -59,60 +59,60 @@ export function Chapter5JointEntropy() {
 
         <div className="space-y-6">
           <motion.div
-            className="p-5 bg-purple-50 rounded-xl border-l-4 border-purple-500"
+            className="p-5 panel border-l-4 border-primary"
             initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
           >
-            <h4 className="font-semibold text-purple-800 mb-2">Joint Entropy H(X,Y)</h4>
+            <h4 className="font-semibold text-primary mb-2">Joint Entropy H(X,Y)</h4>
             <p className="text-secondary">
               The total uncertainty when considering both X and Y together.
               If you need to describe both outcomes, how many bits do you need on average?
             </p>
-            <div className="mt-2 p-2 bg-white/50 rounded text-sm font-mono">
+            <div className="mt-2 p-2 bg-paper border border-border rounded text-sm font-mono">
               H(X,Y) ≤ H(X) + H(Y)
             </div>
-            <p className="text-xs text-muted mt-1">
+            <p className="text-xs text-ink-muted mt-1">
               Joint entropy is at most the sum of individual entropies (equality when independent)
             </p>
           </motion.div>
 
           <motion.div
-            className="p-5 bg-blue-50 rounded-xl border-l-4 border-blue-500"
+            className="p-5 panel border-l-4 border-accent"
             initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
           >
-            <h4 className="font-semibold text-blue-800 mb-2">Conditional Entropy H(Y|X)</h4>
+            <h4 className="font-semibold text-accent mb-2">Conditional Entropy H(Y|X)</h4>
             <p className="text-secondary">
               The remaining uncertainty in Y after you learn X.
               If someone tells you their height, how uncertain are you about their shoe size?
             </p>
-            <div className="mt-2 p-2 bg-white/50 rounded text-sm font-mono">
+            <div className="mt-2 p-2 bg-paper border border-border rounded text-sm font-mono">
               H(Y|X) = H(X,Y) - H(X)
             </div>
-            <p className="text-xs text-muted mt-1">
+            <p className="text-xs text-ink-muted mt-1">
               Conditional entropy is always ≤ H(Y). Knowledge never increases uncertainty!
             </p>
           </motion.div>
 
           <motion.div
-            className="p-5 bg-green-50 rounded-xl border-l-4 border-green-500"
+            className="p-5 panel border-l-4 border-highlight"
             initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.2 }}
           >
-            <h4 className="font-semibold text-green-800 mb-2">Chain Rule</h4>
+            <h4 className="font-semibold text-highlight mb-2">Chain Rule</h4>
             <p className="text-secondary">
               The joint entropy equals the entropy of the first, plus the conditional entropy
               of the second given the first.
             </p>
-            <div className="mt-2 p-2 bg-white/50 rounded text-sm font-mono">
+            <div className="mt-2 p-2 bg-paper border border-border rounded text-sm font-mono">
               H(X,Y) = H(X) + H(Y|X) = H(Y) + H(X|Y)
             </div>
-            <p className="text-xs text-muted mt-1">
+            <p className="text-xs text-ink-muted mt-1">
               This is fundamental: you can break down joint uncertainty into sequential parts
             </p>
           </motion.div>
@@ -124,7 +124,7 @@ export function Chapter5JointEntropy() {
 
         <div className="grid md:grid-cols-2 gap-6 mb-6">
           <motion.div
-            className="p-5 bg-surface rounded-xl"
+            className="p-5 panel"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -132,8 +132,8 @@ export function Chapter5JointEntropy() {
             <h4 className="font-semibold text-primary mb-3">Independent (No Overlap)</h4>
             <div className="flex justify-center mb-3">
               <svg width="120" height="60" viewBox="0 0 120 60">
-                <circle cx="30" cy="30" r="25" fill="#3b82f680" stroke="#3b82f6" strokeWidth="2" />
-                <circle cx="90" cy="30" r="25" fill="#f59e0b80" stroke="#f59e0b" strokeWidth="2" />
+                <circle cx="30" cy="30" r="25" fill="#1D355780" stroke="#1D3557" strokeWidth="2" />
+                <circle cx="90" cy="30" r="25" fill="#B0892E80" stroke="#B0892E" strokeWidth="2" />
               </svg>
             </div>
             <ul className="text-sm text-secondary space-y-1">
@@ -145,7 +145,7 @@ export function Chapter5JointEntropy() {
           </motion.div>
 
           <motion.div
-            className="p-5 bg-surface rounded-xl"
+            className="p-5 panel"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -154,8 +154,8 @@ export function Chapter5JointEntropy() {
             <h4 className="font-semibold text-primary mb-3">Highly Dependent (Big Overlap)</h4>
             <div className="flex justify-center mb-3">
               <svg width="120" height="60" viewBox="0 0 120 60">
-                <circle cx="45" cy="30" r="25" fill="#3b82f680" stroke="#3b82f6" strokeWidth="2" />
-                <circle cx="75" cy="30" r="25" fill="#f59e0b80" stroke="#f59e0b" strokeWidth="2" />
+                <circle cx="45" cy="30" r="25" fill="#1D355780" stroke="#1D3557" strokeWidth="2" />
+                <circle cx="75" cy="30" r="25" fill="#B0892E80" stroke="#B0892E" strokeWidth="2" />
               </svg>
             </div>
             <ul className="text-sm text-secondary space-y-1">
@@ -179,7 +179,7 @@ export function Chapter5JointEntropy() {
 
         <div className="grid md:grid-cols-3 gap-4">
           <motion.div
-            className="p-4 bg-surface rounded-xl"
+            className="p-4 panel"
             initial={{ opacity: 0, scale: 0.95 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
@@ -193,7 +193,7 @@ export function Chapter5JointEntropy() {
           </motion.div>
 
           <motion.div
-            className="p-4 bg-surface rounded-xl"
+            className="p-4 panel"
             initial={{ opacity: 0, scale: 0.95 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
@@ -208,7 +208,7 @@ export function Chapter5JointEntropy() {
           </motion.div>
 
           <motion.div
-            className="p-4 bg-surface rounded-xl"
+            className="p-4 panel"
             initial={{ opacity: 0, scale: 0.95 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
@@ -242,17 +242,17 @@ export function Chapter5JointEntropy() {
             <Paragraph>
               Key relationships:
             </Paragraph>
-            <div className="p-3 bg-slate-50 rounded-lg font-mono text-sm space-y-2">
+            <div className="p-3 bg-paper border border-border rounded-lg font-mono text-sm space-y-2">
               <div>H(X,Y) = H(X) + H(Y|X) = H(Y) + H(X|Y)</div>
-              <div>H(X,Y) ≤ H(X) + H(Y) <span className="text-muted">(equality iff independent)</span></div>
-              <div>H(Y|X) ≤ H(Y) <span className="text-muted">(conditioning reduces entropy)</span></div>
+              <div>H(X,Y) ≤ H(X) + H(Y) <span className="text-ink-muted">(equality iff independent)</span></div>
+              <div>H(Y|X) ≤ H(Y) <span className="text-ink-muted">(conditioning reduces entropy)</span></div>
             </div>
           </div>
         </FormulaReveal>
       </Section>
 
       <motion.div
-        className="mt-12 p-6 bg-gradient-to-r from-primary/5 to-accent/5 rounded-xl text-center"
+        className="mt-12 p-6 panel text-center"
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}

@@ -62,14 +62,14 @@ export function DistributionBuilder({
   const defaultLabels = probs.map((_, i) => String.fromCharCode(65 + i));
   const displayLabels = labels || defaultLabels;
 
-  // Color gradients for bars
-  const barGradients = [
-    'from-primary-400 to-primary-600',
-    'from-violet-400 to-violet-600',
-    'from-sky-400 to-sky-600',
-    'from-emerald-400 to-emerald-600',
-    'from-amber-400 to-amber-600',
-    'from-rose-400 to-rose-600',
+  // Subtle color set for bars
+  const barColors = [
+    'bg-primary/70',
+    'bg-accent/70',
+    'bg-highlight/70',
+    'bg-primary/40',
+    'bg-accent/40',
+    'bg-highlight/40',
   ];
 
   return (
@@ -86,20 +86,20 @@ export function DistributionBuilder({
         {probs.map((p, i) => (
           <div key={i} className="flex flex-col items-center gap-2">
             <div
-              className="relative w-14 bg-slate-100 rounded-xl overflow-hidden cursor-ns-resize shadow-inner-soft"
+              className="relative w-14 bg-paper border border-border rounded-xl overflow-hidden cursor-ns-resize shadow-inner"
               style={{ height }}
             >
               {/* Uniform ghost bar */}
               {showUniformComparison && (
                 <div
-                  className="absolute bottom-0 left-0 right-0 bg-slate-300/30 border-t-2 border-dashed border-slate-400/50"
+                  className="absolute bottom-0 left-0 right-0 bg-border/40 border-t-2 border-dashed border-border"
                   style={{ height: `${(1 / probs.length) * 100}%` }}
                 />
               )}
 
-              {/* Actual probability bar with gradient */}
+              {/* Actual probability bar */}
               <motion.div
-                className={`absolute bottom-0 left-0 right-0 bg-gradient-to-t ${barGradients[i % barGradients.length]} rounded-xl shadow-sm`}
+                className={`absolute bottom-0 left-0 right-0 ${barColors[i % barColors.length]} rounded-xl`}
                 animate={{ height: `${p * 100}%` }}
                 transition={{ type: 'spring', stiffness: 300, damping: 30 }}
                 onMouseDown={() => handleMouseDown(i)}
@@ -109,28 +109,28 @@ export function DistributionBuilder({
               <motion.div
                 className={`absolute left-1 right-1 h-4 rounded-lg cursor-ns-resize flex items-center justify-center transition-colors ${
                   draggingIndex === i
-                    ? 'bg-white/90'
-                    : 'bg-white/70 hover:bg-white/90'
+                    ? 'bg-surface/90'
+                    : 'bg-surface/70 hover:bg-surface/90'
                 }`}
                 animate={{ bottom: `calc(${p * 100}% - 8px)` }}
                 transition={{ type: 'spring', stiffness: 300, damping: 30 }}
                 onMouseDown={() => handleMouseDown(i)}
               >
                 <div className="flex gap-0.5">
-                  <div className="w-0.5 h-2 bg-slate-400 rounded-full" />
-                  <div className="w-0.5 h-2 bg-slate-400 rounded-full" />
-                  <div className="w-0.5 h-2 bg-slate-400 rounded-full" />
+                  <div className="w-0.5 h-2 bg-ink-muted rounded-full" />
+                  <div className="w-0.5 h-2 bg-ink-muted rounded-full" />
+                  <div className="w-0.5 h-2 bg-ink-muted rounded-full" />
                 </div>
               </motion.div>
             </div>
 
             {/* Label */}
-            <span className="text-sm font-semibold text-slate-700">
+            <span className="text-sm font-semibold text-ink">
               {displayLabels[i]}
             </span>
 
             {/* Probability value */}
-            <span className="text-xs font-mono text-muted bg-slate-100 px-2 py-0.5 rounded-md">
+            <span className="text-xs font-mono text-ink-muted bg-paper border border-border px-2 py-0.5 rounded-md">
               {(p * 100).toFixed(0)}%
             </span>
           </div>
@@ -140,25 +140,25 @@ export function DistributionBuilder({
       {/* Entropy display */}
       {showEntropy && (
         <motion.div
-          className="flex items-center gap-6 p-5 bg-gradient-to-br from-slate-50 to-white rounded-xl border border-slate-200/60 shadow-sm"
+          className="flex items-center gap-6 p-5 panel"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
         >
           <div className="text-center">
-            <div className="text-3xl font-mono font-bold text-gradient">
+            <div className="text-3xl font-mono font-bold text-primary">
               {currentEntropy.toFixed(3)}
             </div>
-            <div className="text-xs text-muted mt-1">Current entropy (bits)</div>
+            <div className="text-xs text-ink-muted mt-1">Current entropy (bits)</div>
           </div>
 
           {showUniformComparison && (
             <>
-              <div className="w-px h-12 bg-gradient-to-b from-transparent via-slate-300 to-transparent" />
+              <div className="w-px h-12 bg-border" />
               <div className="text-center">
-                <div className="text-3xl font-mono font-bold text-slate-400">
+                <div className="text-3xl font-mono font-bold text-ink-muted">
                   {uniformEntropy.toFixed(3)}
                 </div>
-                <div className="text-xs text-muted mt-1">Max entropy (uniform)</div>
+                <div className="text-xs text-ink-muted mt-1">Max entropy (uniform)</div>
               </div>
             </>
           )}
@@ -168,13 +168,13 @@ export function DistributionBuilder({
       {/* Controls */}
       <div className="flex gap-3">
         <button
-          className="px-4 py-2 text-sm font-medium bg-gradient-to-br from-slate-100 to-slate-200 hover:from-slate-200 hover:to-slate-300 rounded-xl transition-all shadow-sm hover:shadow"
+          className="px-4 py-2 text-sm font-medium bg-surface border border-border rounded-lg transition-colors hover:bg-paper"
           onClick={makeUniform}
         >
           Make Uniform
         </button>
         <button
-          className="px-4 py-2 text-sm font-medium bg-gradient-to-br from-primary-500 to-violet-600 text-white rounded-xl transition-all shadow-md shadow-primary-500/25 hover:shadow-lg hover:shadow-primary-500/30"
+          className="px-4 py-2 text-sm font-medium bg-primary text-white rounded-lg transition-colors hover:bg-primary/90"
           onClick={() => {
             const skewed = [0.5, 0.25, 0.15, 0.1];
             setProbs(skewed);
@@ -185,7 +185,7 @@ export function DistributionBuilder({
         </button>
       </div>
 
-      <p className="text-sm text-muted text-center">
+      <p className="text-sm text-ink-muted text-center">
         Drag the bars to adjust probabilities. Watch how entropy changes!
       </p>
     </div>
@@ -209,7 +209,7 @@ export function PresetDistributions({ onSelect }: PresetDistributionsProps) {
       {presets.map((preset) => (
         <button
           key={preset.name}
-          className="px-4 py-2 text-sm font-medium bg-gradient-to-br from-slate-50 to-slate-100 hover:from-primary-500 hover:to-violet-600 hover:text-white rounded-xl transition-all border border-slate-200/60 hover:border-transparent shadow-sm hover:shadow-md hover:shadow-primary-500/20"
+          className="px-4 py-2 text-sm font-medium bg-surface border border-border rounded-lg transition-colors hover:bg-paper"
           onClick={() => onSelect(preset.probs, preset.name)}
         >
           {preset.name}

@@ -14,8 +14,8 @@ export function ProgressRing({
   progress,
   size = 120,
   strokeWidth = 8,
-  color = '#2563eb',
-  bgColor = '#e2e8f0',
+  color = '#1D3557',
+  bgColor = '#E4E7EC',
   showLabel = true,
   label,
 }: ProgressRingProps) {
@@ -51,7 +51,7 @@ export function ProgressRing({
       {showLabel && (
         <div className="absolute inset-0 flex flex-col items-center justify-center">
           <motion.span
-            className="text-2xl font-bold text-text"
+            className="text-2xl font-bold text-ink"
             key={Math.round(progress)}
             initial={{ scale: 1.2 }}
             animate={{ scale: 1 }}
@@ -59,7 +59,7 @@ export function ProgressRing({
           >
             {Math.round(progress)}%
           </motion.span>
-          {label && <span className="text-xs text-muted">{label}</span>}
+          {label && <span className="text-xs text-ink-muted">{label}</span>}
         </div>
       )}
     </div>
@@ -84,7 +84,7 @@ export function Gauge({
   label,
   unit = '',
   size = 160,
-  color = '#2563eb',
+  color = '#1D3557',
   showTicks = true,
 }: GaugeProps) {
   const normalizedValue = (value - min) / (max - min);
@@ -117,7 +117,7 @@ export function Gauge({
         <path
           d={describeArc(size / 2, size / 2, radius, -135, 135)}
           fill="none"
-          stroke="#e2e8f0"
+          stroke="#E4E7EC"
           strokeWidth={8}
           strokeLinecap="round"
         />
@@ -142,7 +142,7 @@ export function Gauge({
               y1={tick.y1}
               x2={tick.x2}
               y2={tick.y2}
-              stroke="#94a3b8"
+              stroke="#7A8798"
               strokeWidth={2}
             />
             <text
@@ -150,7 +150,7 @@ export function Gauge({
               y={tick.labelY}
               textAnchor="middle"
               dominantBaseline="middle"
-              className="text-xs fill-muted"
+              className="text-xs fill-ink-muted"
             >
               {tick.value.toFixed(1)}
             </text>
@@ -185,8 +185,8 @@ export function Gauge({
         >
           {value.toFixed(2)}
         </motion.span>
-        {unit && <span className="text-sm text-muted ml-1">{unit}</span>}
-        {label && <p className="text-sm text-muted mt-1">{label}</p>}
+        {unit && <span className="text-sm text-ink-muted ml-1">{unit}</span>}
+        {label && <p className="text-sm text-ink-muted mt-1">{label}</p>}
       </div>
     </div>
   );

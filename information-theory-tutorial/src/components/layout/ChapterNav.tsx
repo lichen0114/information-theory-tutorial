@@ -39,11 +39,11 @@ export function ChapterNav({ currentChapter, onChapterSelect }: ChapterNavProps)
     <>
       {/* Mobile toggle */}
       <button
-        className="fixed top-4 left-4 z-50 lg:hidden p-3 glass rounded-xl shadow-elevated border border-white/50"
+        className="fixed top-4 left-4 z-50 lg:hidden panel p-2 shadow-sm"
         onClick={() => setIsOpen(!isOpen)}
       >
         <svg
-          className="w-5 h-5 text-primary-600"
+          className="w-5 h-5 text-primary"
           fill="none"
           viewBox="0 0 24 24"
           stroke="currentColor"
@@ -59,27 +59,19 @@ export function ChapterNav({ currentChapter, onChapterSelect }: ChapterNavProps)
 
       {/* Sidebar */}
       <motion.nav
-        className={`fixed left-0 top-0 h-full w-64 bg-white/80 backdrop-blur-xl border-r border-slate-200/50 z-40 overflow-y-auto
+        className={`fixed left-0 top-0 h-full w-64 bg-surface border-r border-border z-40 overflow-y-auto
           ${isOpen ? 'block' : 'hidden'} lg:block`}
         initial={{ x: -264 }}
         animate={{ x: 0 }}
         transition={{ type: 'spring', stiffness: 300, damping: 30 }}
       >
-        {/* Gradient accent strip */}
-        <div className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-primary-400 via-violet-500 to-sky-400" />
-
         <div className="p-6">
-          {/* Logo area with gradient icon */}
-          <div className="flex items-center gap-3 mb-8">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary-500 to-violet-600 flex items-center justify-center shadow-lg shadow-primary-500/25">
-              <span className="text-lg">📊</span>
-            </div>
-            <div>
-              <h1 className="text-base font-bold text-gradient">
-                Information Theory
-              </h1>
-              <p className="text-xs text-muted">An Interactive Tutorial</p>
-            </div>
+          {/* Logo area */}
+          <div className="mb-8">
+            <div className="smallcaps text-xs mb-2">Interactive Tutorial</div>
+            <h1 className="text-lg font-serif text-ink">
+              Information Theory
+            </h1>
           </div>
 
           <div className="space-y-2">
@@ -89,29 +81,29 @@ export function ChapterNav({ currentChapter, onChapterSelect }: ChapterNavProps)
                 <button
                   key={chapter.id}
                   onClick={() => handleSelect(chapter.id)}
-                  className={`w-full text-left p-3 rounded-xl transition-all duration-200 group ${
+                  className={`w-full text-left px-3 py-3 border-l-2 transition-colors ${
                     isActive
-                      ? 'bg-gradient-to-r from-primary-50 to-violet-50 shadow-sm'
-                      : 'hover:bg-slate-50/80'
+                      ? 'bg-paper border-primary'
+                      : 'border-transparent hover:bg-paper'
                   }`}
                 >
                   <div className="flex items-start gap-3">
                     <span
-                      className={`w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold transition-all duration-200 ${
+                      className={`w-7 h-7 rounded-md flex items-center justify-center text-xs font-semibold ${
                         isActive
-                          ? 'bg-gradient-to-br from-primary-500 to-violet-600 text-white shadow-md shadow-primary-500/30'
-                          : 'bg-slate-100 text-muted group-hover:bg-slate-200'
+                          ? 'bg-primary text-white'
+                          : 'border border-border text-ink-muted'
                       }`}
                     >
                       {chapter.number}
                     </span>
                     <div className="flex-1 min-w-0">
-                      <div className={`font-medium text-sm truncate transition-colors ${
-                        isActive ? 'text-primary-700' : 'text-slate-700 group-hover:text-slate-900'
+                      <div className={`font-medium text-sm truncate ${
+                        isActive ? 'text-ink' : 'text-ink-muted'
                       }`}>
                         {chapter.title}
                       </div>
-                      <div className="text-xs text-muted truncate mt-0.5">
+                      <div className="text-xs text-ink-muted truncate mt-0.5">
                         {chapter.subtitle}
                       </div>
                     </div>
@@ -126,7 +118,7 @@ export function ChapterNav({ currentChapter, onChapterSelect }: ChapterNavProps)
       {/* Overlay for mobile */}
       {isOpen && (
         <motion.div
-          className="fixed inset-0 bg-slate-900/20 backdrop-blur-sm z-30 lg:hidden"
+          className="fixed inset-0 bg-ink/20 z-30 lg:hidden"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -159,25 +151,26 @@ export function ChapterHeader({
         viewport={{ once: true }}
         transition={{ duration: 0.5 }}
       >
-        <span className="w-12 h-12 rounded-xl bg-gradient-to-br from-primary-500 to-violet-600 text-white flex items-center justify-center text-xl font-bold shadow-lg shadow-primary-500/30">
+        <span className="w-11 h-11 rounded-full bg-primary text-white flex items-center justify-center text-lg font-semibold">
           {number}
         </span>
         {subtitle && (
-          <span className="text-sm text-muted uppercase tracking-wide font-medium">
+          <span className="smallcaps text-sm">
             {subtitle}
           </span>
         )}
       </motion.div>
 
       <motion.h2
-        className="text-4xl md:text-5xl font-bold mb-6"
+        className="text-4xl md:text-5xl font-serif text-ink mb-3"
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.5, delay: 0.1 }}
       >
-        <span className="text-gradient">{title}</span>
+        {title}
       </motion.h2>
+      <div className="h-px w-16 bg-accent mb-6" />
 
       {hook && (
         <motion.p

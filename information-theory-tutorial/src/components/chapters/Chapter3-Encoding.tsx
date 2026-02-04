@@ -97,7 +97,7 @@ export function Chapter3Encoding() {
 
         <div className="space-y-4 mb-6">
           <motion.div
-            className="p-4 bg-surface rounded-xl"
+            className="p-4 panel"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -109,7 +109,7 @@ export function Chapter3Encoding() {
           </motion.div>
 
           <motion.div
-            className="p-4 bg-surface rounded-xl"
+            className="p-4 panel"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -123,7 +123,7 @@ export function Chapter3Encoding() {
           </motion.div>
 
           <motion.div
-            className="p-4 bg-surface rounded-xl"
+            className="p-4 panel"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -137,7 +137,7 @@ export function Chapter3Encoding() {
           </motion.div>
 
           <motion.div
-            className="p-4 bg-surface rounded-xl"
+            className="p-4 panel"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -183,7 +183,7 @@ export function Chapter3Encoding() {
 
         <div className="grid md:grid-cols-2 gap-4">
           <motion.div
-            className="p-4 bg-surface rounded-xl"
+            className="p-4 panel"
             initial={{ opacity: 0, scale: 0.95 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
@@ -195,7 +195,7 @@ export function Chapter3Encoding() {
           </motion.div>
 
           <motion.div
-            className="p-4 bg-surface rounded-xl"
+            className="p-4 panel"
             initial={{ opacity: 0, scale: 0.95 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
@@ -208,7 +208,7 @@ export function Chapter3Encoding() {
           </motion.div>
 
           <motion.div
-            className="p-4 bg-surface rounded-xl"
+            className="p-4 panel"
             initial={{ opacity: 0, scale: 0.95 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
@@ -221,7 +221,7 @@ export function Chapter3Encoding() {
           </motion.div>
 
           <motion.div
-            className="p-4 bg-surface rounded-xl"
+            className="p-4 panel"
             initial={{ opacity: 0, scale: 0.95 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
@@ -236,7 +236,7 @@ export function Chapter3Encoding() {
       </Section>
 
       <motion.div
-        className="mt-12 p-6 bg-gradient-to-r from-primary/5 to-accent/5 rounded-xl text-center"
+        className="mt-12 p-6 panel text-center"
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
