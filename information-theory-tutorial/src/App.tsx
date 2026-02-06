@@ -55,17 +55,23 @@ function App() {
         <div className="max-w-4xl mx-auto px-6 py-10">
           {/* Hero section */}
           <motion.header
-            className="py-12"
+            className="py-12 relative"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7 }}
           >
-            <div className="grid gap-10 lg:grid-cols-[1.2fr,0.8fr] items-center">
+            {/* Subtle radial gradient decoration */}
+            <div
+              className="absolute -top-20 -left-32 w-96 h-96 rounded-full pointer-events-none opacity-30"
+              style={{ background: 'radial-gradient(circle, rgba(15,118,110,0.15), transparent 70%)' }}
+            />
+            <div className="grid gap-10 lg:grid-cols-[1.2fr,0.8fr] items-center relative">
               <div>
                 <div className="smallcaps mb-3">Interactive Tutorial</div>
-                <h1 className="text-4xl md:text-6xl font-serif text-ink mb-5">
+                <h1 className="text-4xl md:text-6xl font-serif text-ink mb-2">
                   Information Theory
                 </h1>
+                <div className="h-1 w-24 rounded-full mb-5" style={{ background: 'linear-gradient(90deg, var(--accent), var(--highlight))' }} />
                 <p className="text-lg md:text-xl text-secondary max-w-xl leading-relaxed">
                   An interactive exploration of how we measure, compress, and
                   transmit information — no math background required.
@@ -77,7 +83,7 @@ function App() {
                 </div>
               </div>
 
-              <div className="panel p-6">
+              <div className="panel p-6 border-l-4" style={{ borderLeftColor: 'var(--accent)' }}>
                 <div className="smallcaps mb-4">Overview</div>
                 <div className="space-y-4">
                   <div className="flex items-start justify-between gap-6">
@@ -155,11 +161,17 @@ function App() {
 
           {/* Chapters */}
           <Chapter1Surprise />
+          <div className="flex justify-center py-8 text-border select-none" aria-hidden="true">···</div>
           <Chapter2Entropy />
+          <div className="flex justify-center py-8 text-border select-none" aria-hidden="true">···</div>
           <Chapter3Encoding />
+          <div className="flex justify-center py-8 text-border select-none" aria-hidden="true">···</div>
           <Chapter4CrossEntropy />
+          <div className="flex justify-center py-8 text-border select-none" aria-hidden="true">···</div>
           <Chapter5JointEntropy />
+          <div className="flex justify-center py-8 text-border select-none" aria-hidden="true">···</div>
           <Chapter6MutualInfo />
+          <div className="flex justify-center py-8 text-border select-none" aria-hidden="true">···</div>
           <Chapter7Channels />
 
           {/* Footer */}

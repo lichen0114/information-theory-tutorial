@@ -6,95 +6,57 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ```bash
 npm run dev      # Start dev server at http://localhost:5173
-npm run build    # TypeScript check + production build
+npm run build    # TypeScript check (tsc -b) + Vite production build
 npm run lint     # ESLint
-npm run preview  # Preview production build
+npm run preview  # Preview production build locally
 ```
 
-## Architecture Overview
+No test framework is configured.
 
-This is an interactive information theory tutorial built as a single-page React application using the "explorable explanation" paradigm. The tutorial teaches information theory concepts through hands-on visualizations.
+## Architecture
 
-### Tech Stack
-- React 19 + TypeScript
-- Framer Motion for animations
-- Tailwind CSS v4 (via `@tailwindcss/postcss`)
-- Vite
+Single-page scroll app — React 19 + TypeScript + Vite + Framer Motion + Tailwind CSS v4 (via `@tailwindcss/postcss`).
 
-### Component Organization
+No router. Chapters are DOM sections with IDs (`#chapter-1` through `#chapter-7`). `ChapterNav` sidebar tracks scroll position and highlights the active chapter.
 
-**Chapters** (`src/components/chapters/`): Each chapter is a self-contained article teaching one concept:
-1. Surprise (self-information)
-2. Entropy
-3. Huffman Encoding
-4. Cross-Entropy & KL Divergence
-5. Joint Entropy
-6. Mutual Information
-7. Channel Capacity
+### Key Directories
 
-**Interactive Components** (`src/components/interactive/`): Standalone interactive widgets used within chapters. Each is designed to be reusable and accepts configuration via props:
-- `CoinFlipper` - Animated coin with adjustable bias
-- `DistributionBuilder` - Drag bars to create probability distributions
-- `VennDiagram` - Information relationships visualization
-- `NoisyChannel` - Channel capacity simulator
+- `components/chapters/` — Self-contained chapter components (`Chapter1-Surprise.tsx` through `Chapter7-Channels.tsx`)
+- `components/interactive/` — Reusable widgets: CoinFlipper, DistributionBuilder, DistributionComparer, EntropyCalculator, SurpriseMeter, VennDiagram, NoisyChannel, MessageEncoder, CodeTreeBuilder
+- `components/layout/` — ChapterNav, Section/InteractiveSection, Callout/KeyInsight/Quote, ScrollProgress, Heading, Paragraph
+- `components/visualizations/` — AnimatedBar, FlowingBits, FormulaHighlight, ProbabilityArea, ProgressRing
+- `utils/` — entropy.ts (info theory math), huffman.ts (Huffman encoding), distributions.ts (distributions + reference data)
+- `hooks/` — useInteractiveValue, useDistribution, useHistory, useScrollProgress, useInView, useScrollToChapter
 
-**Layout Components** (`src/components/layout/`):
-- `ChapterNav` - Sidebar navigation with glassmorphism effect
-- `Section` / `InteractiveSection` - Content containers with hover glow effects
-- `Callout` - Info/tip/warning/insight boxes with gradient styling
-- `ScrollProgress` - Gradient progress bar at top of page
+### Chapter Pattern
 
-**Utility Functions** (`src/utils/`):
-- `entropy.ts` - Core calculations: entropy, cross-entropy, KL divergence, mutual information, channel capacity
-- `huffman.ts` - Huffman tree building and encoding
-- `distributions.ts` - Common distributions and sampling utilities
+Each chapter exports `export function ChapterNName()`, uses `<Section>` for text blocks, `<InteractiveSection>` for widget containers, `<Callout type="tip|info|warning|insight">` for callouts, and embeds interactive components with props and `onChange` callbacks.
 
-**Custom Hooks** (`src/hooks/`):
-- `useScrollProgress` - Track scroll position through document
-- `useInView` - Detect when elements enter viewport (used for scroll animations)
-- `useInteractiveValue` - State management for interactive components with history
+## Styling
 
-### Design System
+**Tailwind CSS v4** — `index.css` uses `@import "tailwindcss"` with `@config "../tailwind.config.js"`.
 
-The design uses an indigo-based color palette with glassmorphism and gradient effects.
+**Color palette:** `primary` (dark navy #1D3557), `accent` (teal #0F766E), `highlight` (gold #B0892E), plus `ink`, `ink-muted`, `paper`, `surface`, `border`, `secondary`, `muted`. Available as both Tailwind classes and CSS custom properties.
 
-**Tailwind Config** (`tailwind.config.js` - note: in parent directory):
-- `primary` - Full indigo scale (50-900) with default #6366f1
-- `accent` - Full amber scale (50-900) with default #f59e0b
-- `secondary` (#64748b), `surface` (#f8fafc), `muted` (#94a3b8)
-- Custom gradients: `gradient-primary`, `gradient-accent`, `gradient-mesh`
-- Custom shadows: `glow`, `elevated`, `elevated-lg`
+**Fonts:** Source Sans 3 (body), Source Serif 4 (headings), IBM Plex Mono (code).
 
-**CSS Utilities** (`src/index.css`):
-- `.text-gradient` - Indigo-violet-cyan gradient text
-- `.glass`, `.glass-subtle`, `.glass-dark` - Glassmorphism effects
-- `.hover-lift` - Subtle lift animation on hover
-- `.glow-on-hover` - Blur glow effect behind element
-- `.btn-gradient` - Gradient button styling
+**CSS utilities in `index.css`:** `.panel` (card with hover shadow), `.chip` (uppercase badge), `.section-divider`, `.smallcaps`.
 
-### Animation Conventions
+## Animation Conventions
 
-All animations use Framer Motion with spring physics. Standard pattern:
+Framer Motion throughout. Standard patterns:
 ```tsx
-<motion.div
-  initial={{ opacity: 0, y: 20 }}
-  animate={{ opacity: 1, y: 0 }}
-  transition={{ type: 'spring', stiffness: 300, damping: 30 }}
-/>
+// Mount animation
+<motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
+  transition={{ type: 'spring', stiffness: 300, damping: 30 }} />
+
+// Scroll-triggered (fires once)
+<motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }}
+  viewport={{ once: true }} />
 ```
 
-For viewport-triggered animations:
-```tsx
-<motion.div
-  initial={{ opacity: 0, y: 20 }}
-  whileInView={{ opacity: 1, y: 0 }}
-  viewport={{ once: true }}
-/>
-```
+## Adding a New Chapter
 
-### Adding a New Chapter
-
-1. Create `src/components/chapters/ChapterN-Name.tsx`
-2. Export from the file with `export function ChapterNName()`
-3. Add import and render in `src/App.tsx`
-4. Add to chapter list in `src/components/layout/ChapterNav.tsx`
+1. Create `src/components/chapters/ChapterN-Name.tsx` with `export function ChapterNName()`
+2. Import and render in `src/App.tsx` (add `···` divider above it)
+3. Add to `chapters` array in `src/components/layout/ChapterNav.tsx`

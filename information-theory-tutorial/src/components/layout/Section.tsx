@@ -50,7 +50,11 @@ export function InteractiveSection({
       viewport={{ once: true }}
       transition={{ duration: 0.5 }}
     >
-      <div className="panel p-6">
+      <div className="panel p-6 relative overflow-hidden">
+        <div
+          className="absolute top-0 left-0 right-0 h-0.5"
+          style={{ background: 'linear-gradient(90deg, var(--primary), var(--accent))' }}
+        />
         {title && (
           <h3 className="text-lg font-semibold text-ink mb-2">
             {title}

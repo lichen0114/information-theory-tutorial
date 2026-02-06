@@ -67,12 +67,14 @@ export function ChapterNav({ currentChapter, onChapterSelect }: ChapterNavProps)
       >
         <div className="p-6">
           {/* Logo area */}
-          <div className="mb-8">
+          <div className="mb-6">
             <div className="smallcaps text-xs mb-2">Interactive Tutorial</div>
             <h1 className="text-lg font-serif text-ink">
               Information Theory
             </h1>
           </div>
+
+          <div className="h-px mb-6" style={{ background: 'var(--border)' }} />
 
           <div className="space-y-2">
             {chapters.map((chapter) => {
@@ -81,17 +83,17 @@ export function ChapterNav({ currentChapter, onChapterSelect }: ChapterNavProps)
                 <button
                   key={chapter.id}
                   onClick={() => handleSelect(chapter.id)}
-                  className={`w-full text-left px-3 py-3 border-l-2 transition-colors ${
+                  className={`w-full text-left px-3 py-3 border-l-2 transition-all rounded-r-lg ${
                     isActive
                       ? 'bg-paper border-primary'
-                      : 'border-transparent hover:bg-paper'
+                      : 'border-transparent hover:bg-paper/60'
                   }`}
                 >
                   <div className="flex items-start gap-3">
                     <span
-                      className={`w-7 h-7 rounded-md flex items-center justify-center text-xs font-semibold ${
+                      className={`w-7 h-7 rounded-md flex items-center justify-center text-xs font-semibold transition-all ${
                         isActive
-                          ? 'bg-primary text-white'
+                          ? 'bg-primary text-white shadow-sm'
                           : 'border border-border text-ink-muted'
                       }`}
                     >

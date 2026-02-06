@@ -13,26 +13,31 @@ const calloutStyles: Record<CalloutType, {
   border: string;
   dot: string;
   title: string;
+  bg: string;
 }> = {
   info: {
     border: 'border-primary',
     dot: 'bg-primary',
     title: 'text-ink',
+    bg: 'rgba(29, 53, 87, 0.04)',
   },
   tip: {
     border: 'border-accent',
     dot: 'bg-accent',
     title: 'text-ink',
+    bg: 'rgba(15, 118, 110, 0.04)',
   },
   warning: {
     border: 'border-highlight',
     dot: 'bg-highlight',
     title: 'text-ink',
+    bg: 'rgba(176, 137, 46, 0.04)',
   },
   insight: {
     border: 'border-primary',
     dot: 'bg-primary',
     title: 'text-ink',
+    bg: 'rgba(29, 53, 87, 0.04)',
   },
 };
 
@@ -47,6 +52,7 @@ export function Callout({
   return (
     <motion.div
       className={`my-6 p-5 panel border-l-4 ${styles.border} ${className}`}
+      style={{ background: styles.bg }}
       initial={{ opacity: 0, x: -20 }}
       whileInView={{ opacity: 1, x: 0 }}
       viewport={{ once: true }}

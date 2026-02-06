@@ -13,7 +13,7 @@ export function ScrollProgress() {
       className="fixed top-0 left-0 right-0 h-1 z-50 origin-left"
       style={{
         scaleX,
-        background: '#1D3557',
+        background: 'linear-gradient(90deg, var(--primary), var(--accent), var(--highlight))',
       }}
     />
   );
