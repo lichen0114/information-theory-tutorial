@@ -75,17 +75,19 @@ export function DistributionBuilder({
   return (
     <div className="flex flex-col items-center gap-6 w-full max-w-md">
       {/* Distribution bars */}
-      <div
-        ref={containerRef}
-        className="relative flex items-end justify-center gap-3 w-full select-none"
-        style={{ height }}
-        onMouseMove={handleMouseMove}
-        onMouseUp={handleMouseUp}
-        onMouseLeave={handleMouseUp}
-      >
-        {probs.map((p, i) => (
-          <div key={i} className="flex flex-col items-center gap-2">
+      <div className="flex flex-col items-center gap-2 w-full select-none">
+        {/* Bar area — fixed height, only contains bar boxes */}
+        <div
+          ref={containerRef}
+          className="relative flex items-end justify-center gap-3 w-full"
+          style={{ height }}
+          onMouseMove={handleMouseMove}
+          onMouseUp={handleMouseUp}
+          onMouseLeave={handleMouseUp}
+        >
+          {probs.map((p, i) => (
             <div
+              key={i}
               className="relative w-14 bg-paper border border-border rounded-xl overflow-hidden cursor-ns-resize shadow-inner"
               style={{ height }}
             >
@@ -123,18 +125,22 @@ export function DistributionBuilder({
                 </div>
               </motion.div>
             </div>
+          ))}
+        </div>
 
-            {/* Label */}
-            <span className="text-sm font-semibold text-ink">
-              {displayLabels[i]}
-            </span>
-
-            {/* Probability value */}
-            <span className="text-xs font-mono text-ink-muted bg-paper border border-border px-2 py-0.5 rounded-md">
-              {(p * 100).toFixed(0)}%
-            </span>
-          </div>
-        ))}
+        {/* Labels and percentages — below the bar area, in normal flow */}
+        <div className="flex justify-center gap-3">
+          {probs.map((p, i) => (
+            <div key={i} className="flex flex-col items-center gap-1 w-14">
+              <span className="text-sm font-semibold text-ink">
+                {displayLabels[i]}
+              </span>
+              <span className="text-xs font-mono text-ink-muted bg-paper border border-border px-2 py-0.5 rounded-md">
+                {(p * 100).toFixed(0)}%
+              </span>
+            </div>
+          ))}
+        </div>
       </div>
 
       {/* Entropy display */}

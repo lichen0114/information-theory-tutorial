@@ -93,18 +93,18 @@ export function Gauge({
   const radius = size / 2 - 20;
   const tickRadius = radius + 10;
 
-  // Generate tick marks
+  // Generate tick marks — use polarToCartesian so ticks align with the arc
   const ticks = showTicks
     ? [0, 0.25, 0.5, 0.75, 1].map((t) => {
-        const tickAngle = (-135 + t * 270) * (Math.PI / 180);
+        const tickAngle = -135 + t * 270;
         const tickValue = min + t * (max - min);
+        const inner = polarToCartesian(size / 2, size / 2, radius - 5, tickAngle);
+        const outer = polarToCartesian(size / 2, size / 2, radius, tickAngle);
+        const labelPos = polarToCartesian(size / 2, size / 2, tickRadius, tickAngle);
         return {
-          x1: size / 2 + (radius - 5) * Math.cos(tickAngle),
-          y1: size / 2 + (radius - 5) * Math.sin(tickAngle),
-          x2: size / 2 + radius * Math.cos(tickAngle),
-          y2: size / 2 + radius * Math.sin(tickAngle),
-          labelX: size / 2 + tickRadius * Math.cos(tickAngle),
-          labelY: size / 2 + tickRadius * Math.sin(tickAngle),
+          x1: inner.x, y1: inner.y,
+          x2: outer.x, y2: outer.y,
+          labelX: labelPos.x, labelY: labelPos.y,
           value: tickValue,
         };
       })
@@ -112,7 +112,7 @@ export function Gauge({
 
   return (
     <div className="relative inline-flex flex-col items-center">
-      <svg width={size} height={size * 0.65} className="overflow-visible">
+      <svg width={size} height={size * 0.85} className="overflow-visible">
         {/* Background arc */}
         <path
           d={describeArc(size / 2, size / 2, radius, -135, 135)}
@@ -167,7 +167,7 @@ export function Gauge({
           strokeWidth={3}
           strokeLinecap="round"
           style={{ transformOrigin: `${size / 2}px ${size / 2}px` }}
-          animate={{ rotate: angle + 135 }}
+          animate={{ rotate: angle }}
           transition={{ type: 'spring', stiffness: 200, damping: 25 }}
         />
 

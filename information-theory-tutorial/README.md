@@ -1,73 +1,76 @@
-# React + TypeScript + Vite
+# Information Theory Tutorial
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+An interactive, visual exploration of Shannon's information theory — from surprise and entropy to channel capacity. No math background required.
 
-Currently, two official plugins are available:
+## Overview
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+This single-page web app teaches the core ideas of information theory through hands-on visualizations and explorable widgets. Built as a scroll-based tutorial with 7 chapters, it covers:
 
-## React Compiler
+- How we **measure** information (surprise and entropy)
+- How we **compress** messages (optimal encoding)
+- How we **compare** distributions (cross-entropy and KL divergence)
+- How we **quantify** relationships between variables (joint entropy and mutual information)
+- How we **communicate** through noisy channels (channel capacity)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Inspired by the [Explorable Explanations](https://explorabl.es/) movement.
 
-## Expanding the ESLint configuration
+## Tech Stack
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- **React 19** with TypeScript
+- **Vite** for development and builds
+- **Framer Motion** for animations
+- **Tailwind CSS v4** via `@tailwindcss/postcss`
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Getting Started
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+**Prerequisites:** Node.js (v18+)
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+# Install dependencies
+npm install
+
+# Start the dev server (http://localhost:5173)
+npm run dev
+
+# Type-check and build for production
+npm run build
+
+# Lint with ESLint
+npm run lint
+
+# Preview the production build
+npm run preview
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Chapters
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+| # | Title | Core Concept | Interactive Widgets |
+|---|-------|-------------|-------------------|
+| 1 | The Surprise Game | What is information? | CoinFlipper, SurpriseMeter |
+| 2 | How Much Uncertainty? | Measuring with entropy | DistributionBuilder, EntropyCalculator |
+| 3 | Compressing Messages | Encoding information | CodeTreeBuilder, MessageEncoder |
+| 4 | When You're Wrong | Cross-entropy & KL divergence | DistributionComparer |
+| 5 | Two Things at Once | Joint entropy | VennDiagram |
+| 6 | What Do You Learn? | Mutual information | VennDiagram |
+| 7 | Noisy Telephone | Channel capacity | NoisyChannel |
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Project Structure
+
 ```
+src/
+├── components/
+│   ├── chapters/        # One file per chapter (Chapter1-Surprise.tsx … Chapter7-Channels.tsx)
+│   ├── interactive/     # Reusable widgets (CoinFlipper, DistributionBuilder, etc.)
+│   ├── layout/          # ChapterNav, Section, Callout, ScrollProgress, etc.
+│   └── visualizations/  # AnimatedBar, FormulaHighlight, ProgressRing, etc.
+├── hooks/               # useInteractiveValue, useDistribution, useHistory, useInView, etc.
+├── utils/               # entropy.ts, huffman.ts, distributions.ts
+├── App.tsx              # Root — hero section + all chapters in sequence
+└── index.css            # Tailwind entry point + design tokens
+```
+
+## Adding a New Chapter
+
+1. Create `src/components/chapters/ChapterN-Name.tsx` exporting `function ChapterNName()`
+2. Import and render it in `src/App.tsx` (add a `···` divider above it)
+3. Add an entry to the `chapters` array in `src/components/layout/ChapterNav.tsx`
