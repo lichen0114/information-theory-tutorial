@@ -1,5 +1,7 @@
 # Interactive Information Theory Tutorial
 
+[**Live Demo**](https://information-theory-tutorial.vercel.app)
+
 A visual, scroll-based web app that teaches Shannon's information theory through 7 progressive chapters with hands-on interactive widgets.
 
 ## Overview
